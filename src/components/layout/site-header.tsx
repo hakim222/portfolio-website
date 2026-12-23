@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import Link from "next/link";
 import { InlineSvg } from "@/components/artwork/inline-svg";
 import type { Ui } from "@/lib/content";
@@ -60,8 +61,15 @@ export function SiteHeader({ lang, labels, path = "", current }: SiteHeaderProps
         href={pagePath(translation, path)}
         lang={translation}
         hrefLang={translation}
-        className={linkStyle}
+        className={cn(linkStyle, "md:ml-(--space-5)")}
       >
+        <svg
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+          className="size-[1.125em] fill-none stroke-current stroke-[1.5]"
+        >
+          <path d="M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16" />
+        </svg>
         {languageNames[translation]}
       </a>
     </header>

@@ -1,10 +1,28 @@
-# Four short lists, shown in this order.
+# Four short lists, shown in this order. Logos come from src/lib/icons.ts and flags from public/flags.
 
 - title: Front end
-  items: TypeScript, JavaScript, HTML, CSS, Vue, Nuxt, React, Next.js, Astro, TanStack, Svelte, Tailwind CSS
+  items:
+    [
+      TypeScript,
+      JavaScript,
+      HTML,
+      CSS,
+      Vue,
+      Nuxt,
+      React,
+      Next.js,
+      Astro,
+      TanStack,
+      Svelte,
+      Tailwind CSS,
+    ]
 - title: Back end
-  items: .NET, C#, Node.js, PHP, Smarty, Python, REST APIs, Kuroco CMS, PostgreSQL, Oracle DB, MySQL, MongoDB
+  items:
+    [.NET, C#, Node.js, PHP, Python, REST APIs, Kuroco CMS, PostgreSQL, Oracle DB, MySQL, MongoDB]
 - title: Tools
-  items: Git, GitHub Actions, Cloudflare, Figma, Lighthouse, Claude Code, Cursor, Grok Build, OpenCode
+  items: [Git, GitHub, Cloudflare, Figma, Lighthouse, Claude Code, Cursor, OpenCode]
 - title: Languages
-  items: Malay (native), English (TOEIC 890), Japanese (JLPT N3)
+  items:
+    - { name: Malay (native), flag: my }
+    - { name: English (TOEIC 890), flag: gb }
+    - { name: Japanese (JLPT N3), flag: jp }

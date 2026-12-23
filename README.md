@@ -14,15 +14,20 @@ Everything you read on the site is in `content/`. Edit a file, check it with `bu
 | Skills                                 | `content/skills.yaml`      |
 | Buttons and labels                     | `content/ui.yaml`          |
 | Projects                               | `content/projects/<name>/` |
+| Photos                                 | `content/photos/`          |
 
 A missing text, an impossible date or an unknown field stops the build and names the file.
 
 ### Add a project
 
 1. Copy a folder in `content/projects/`. The folder name becomes the address: `/work/<name>`.
-2. Edit `project.yaml`. Use `order` to place it, `links` for its demo and GitHub addresses, and `status: draft` to hide it from the live site.
+2. Edit `project.yaml`. Use `order` to place it, `featured: true` to show it at full width, `image` for its picture, `links` for its demo and GitHub addresses, and `status: draft` to hide it from the live site.
 3. For a case study page, write `case-study.mdx`. Without it, the project appears on the home page only.
 4. Put images in the same folder and show them with `<Figure src="name.png" alt="..." caption="..." />`. They are resized for you.
+
+Photos are published as they are, so remove location data before adding one.
+
+To give a skill or tool its logo, add it to `src/lib/icons.ts`. Names without one show as text. Flags are in `public/flags/`.
 
 A draft is hidden on the site, but anyone can read it if this repository is public.
 
@@ -45,7 +50,6 @@ src/app/            pages and metadata
 src/components/
   sections/         the parts of the home page
   layout/           header, footer and shared layout
-  details/          pulling the mark out of the name
   artwork/  mdx/    brand SVGs, case study styles
   ui/               shadcn/ui components
 src/lib/            content loading, dates, SEO
@@ -64,7 +68,7 @@ In the Cloudflare dashboard, create a Worker from this GitHub repository, then s
 - **Build command:** `bun run build`
 - **Deploy command:** `bunx wrangler deploy`
 
-`public/_redirects` sends the old `/en` and `/ja` addresses to the current pages.
+`public/_redirects` sends old addresses to the current pages.
 
 Every push to `main` then updates the site. If the address changes, update `url` in `content/site.yaml`.
 

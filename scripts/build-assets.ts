@@ -6,7 +6,7 @@ import { imageVariants } from "../src/lib/content/images";
 const OUTPUT = "public/generated";
 
 async function buildImages() {
-  const root = "content/projects";
+  const root = "content";
   const files = (await readdir(root, { recursive: true })).filter((file) =>
     [".png", ".jpg", ".jpeg"].includes(extname(file).toLowerCase()),
   );
@@ -15,7 +15,7 @@ async function buildImages() {
     files.map(async (file) => {
       const input = join(root, file);
       const { width } = await sharp(input).metadata();
-      const variants = imageVariants(basename(dirname(file)), basename(file), width);
+      const variants = imageVariants(dirname(file).replaceAll("\\", "/"), basename(file), width);
       for (const variant of variants) {
         const output = join("public", variant.url);
         await mkdir(dirname(output), { recursive: true });

@@ -12,7 +12,7 @@ export function Section({ id, heading, className, children }: SectionProps) {
       className={cn("gutter py-(--space-8) md:py-(--space-9)", className)}
     >
       <div className="content">
-        <h2 id={headingId} className="mb-(--space-7) text-h1">
+        <h2 id={headingId} data-reveal className="mb-(--space-7) text-h1">
           {heading}
         </h2>
         {children}

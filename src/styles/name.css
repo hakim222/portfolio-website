@@ -1,0 +1,15 @@
+.name {
+  --u: min(0.212vw, 1px);
+  display: grid;
+  gap: calc(26 * var(--u));
+  fill: var(--color-text-primary);
+
+  @media (width >= 47.5rem) {
+    --u: min(0.102vw, 1.45px);
+  }
+
+  & svg {
+    height: calc(104 * var(--u));
+    width: auto;
+  }
+}

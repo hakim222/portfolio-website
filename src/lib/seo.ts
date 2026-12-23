@@ -27,7 +27,7 @@ export function pageMetadata({ path = "/", title, description }: PageSeo = {}): 
       url: path,
       title: fullTitle,
       description: summary,
-      images: [{ url: "/share-en.png", width: 1200, height: 630, alt: site.seo.shareImageAlt }],
+      images: [{ url: "/share.jpg", width: 1200, height: 630, alt: site.seo.shareImageAlt }],
     },
     twitter: { card: "summary_large_image" },
   };

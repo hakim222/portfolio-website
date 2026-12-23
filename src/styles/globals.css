@@ -3,7 +3,8 @@
 @import "@fontsource/ibm-plex-sans/400.css";
 @import "@fontsource/ibm-plex-sans/500.css";
 @import "@fontsource/ibm-plex-sans/600.css";
-@import "../components/details/details.css";
+@import "./name.css";
+@import "./motion.css";
 
 @theme reference inline {
   --breakpoint-*: initial;
@@ -13,11 +14,8 @@
   --color-surface-ground: var(--color-surface-ground);
   --color-surface-raised: var(--color-surface-raised);
   --color-surface-overlay: var(--color-surface-overlay);
-  --color-surface-field: var(--color-surface-field);
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
-  --color-text-on-field: var(--color-text-on-field);
-  --color-text-on-field-quiet: var(--color-text-on-field-quiet);
   --color-accent-mark: var(--color-accent-mark);
   --color-accent-link: var(--color-accent-link);
   --color-action-background: var(--color-action-background);
@@ -25,9 +23,6 @@
   --color-action-text: var(--color-action-text);
   --color-line-quiet: var(--color-line-quiet);
   --color-line-control: var(--color-line-control);
-  --color-feedback-success: var(--color-feedback-success);
-  --color-picture-glow: var(--color-picture-glow);
-  --color-picture-dusk: var(--color-picture-dusk);
 
   --text-h1: var(--font-size-h1);
   --text-h2: var(--font-size-h2);
@@ -98,6 +93,25 @@
 @utility content {
   max-width: var(--size-content);
   margin-inline: auto;
+}
+
+@utility hero-portrait {
+  width: calc(100% + 2 * max(5vw, 16px));
+  max-width: none;
+  height: 110vw;
+  margin-inline: calc(-1 * max(5vw, 16px));
+  object-fit: cover;
+  object-position: 50% 45%;
+  clip-path: polygon(0 12vw, 100% 0, 100% 100%, 0 100%);
+
+  @media (width >= 47.5rem) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 46%;
+    height: 100%;
+    margin-inline: 0;
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

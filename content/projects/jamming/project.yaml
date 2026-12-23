@@ -1,0 +1,13 @@
+status: published
+order: 3
+category: web
+name: Jamming
+summary: Search for songs, build a playlist and save it to your own Spotify account.
+image:
+  src: jamming.png
+  alt: Jamming with search results on the left and a playlist on the right
+role: Codecademy project
+tools: [HTML, CSS, JavaScript, React, Spotify API]
+links:
+  demo: https://hakimjammming.surge.sh/
+  code: https://github.com/hakim222/jammming

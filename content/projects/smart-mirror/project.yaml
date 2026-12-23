@@ -1,7 +1,11 @@
 status: published
-order: 3
+order: 2
+category: hardware
 name: Smart Mirror
 summary: A mirror that estimates heart rate through an ordinary camera, with no contact.
+image:
+  src: mirror.jpg
+  alt: A wooden-framed mirror showing the time, a heart rate of 54 bpm and a temperature
 role: Undergraduate research, Tokai University
 start: 2021
 end: 2021

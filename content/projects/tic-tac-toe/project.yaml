@@ -1,0 +1,13 @@
+status: published
+order: 7
+category: game
+name: Tic-tac-toe
+summary: A game for two people in the terminal. Players take turns by typing coordinates.
+image:
+  src: game.png
+  alt: A terminal showing the game title, two player names and an empty board
+start: 2022-03
+end: 2022-03
+tools: [Python]
+links:
+  code: https://github.com/hakim222/tictactoe

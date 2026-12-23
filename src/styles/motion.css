@@ -1,0 +1,102 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--color-surface-raised);
+  animation: loader-timeout 1ms 8s backwards;
+
+  &[data-done] {
+    animation: loader-leave 600ms var(--easing-standard) 350ms backwards;
+  }
+
+  & .loader-bar {
+    transition: scale 300ms var(--easing-standard);
+  }
+  & path:last-child {
+    animation: mark-land var(--duration-settle) var(--easing-settle) 120ms backwards;
+  }
+}
+
+@keyframes loader-timeout {
+  from {
+    visibility: visible;
+  }
+}
+
+@keyframes loader-leave {
+  from {
+    visibility: visible;
+    clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+  }
+  to {
+    visibility: visible;
+    clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%);
+  }
+}
+
+@keyframes mark-land {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+
+@media screen {
+  .reveal-hidden,
+  .reveal-shown {
+    --reveal: 650ms var(--easing-settle);
+    transition:
+      opacity var(--reveal),
+      translate var(--reveal);
+
+    & .reveal-image {
+      transition: scale 900ms var(--easing-settle);
+    }
+    & .reveal-mark {
+      transition:
+        opacity var(--reveal) 150ms,
+        translate var(--reveal) 150ms;
+    }
+    &.stagger > li {
+      transition:
+        opacity var(--reveal) calc(var(--index) * 40ms),
+        translate var(--reveal) calc(var(--index) * 40ms);
+    }
+  }
+
+  .reveal-hidden {
+    opacity: 0;
+    translate: 0 2.5rem;
+
+    & .reveal-image {
+      scale: 1.1;
+    }
+    & .reveal-mark {
+      opacity: 0;
+      translate: 0 -2rem;
+    }
+    &.stagger {
+      opacity: 1;
+      translate: none;
+    }
+    &.stagger > li {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+}
+
+.dialog-overlay,
+.dialog-content {
+  animation: appear var(--duration-base) var(--easing-standard);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

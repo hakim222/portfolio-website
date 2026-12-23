@@ -68,7 +68,7 @@
       }
     },
     {
-      "includes": ["src/components/mdx/figure.tsx"],
+      "includes": ["src/components/ui/picture.tsx", "src/components/ui/tech-list.tsx"],
       "linter": {
         "rules": {
           "performance": {

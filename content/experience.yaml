@@ -1,22 +1,19 @@
 # Newest first. Dates are YYYY-MM; leave out `end` for a current job.
-# `timeSaved` (percent) draws the before and after bars. `summary` is optional.
+# `summary` is optional.
 
 - company: Diverta Asia
   role: Front-end Web Developer
   start: 2024-12
   summary: I build corporate websites and internal portals for Japanese companies, contributing to about 16 projects so far, and design the content structures and APIs behind them in Kuroco CMS. I've raised Lighthouse performance scores from 70 to over 90 and cut static build time from 5 to 3 minutes.
-  timeSaved: 40
 
 - company: Kuala Lumpur Creative Vision
   role: Japanese-speaking Software Engineer
   start: 2023-04
   end: 2024-12
   summary: I built a web app with .NET Core and Oracle DB that manages content for a retail membership app, which cut operation time by 20%. I also built a membership app's interface in .NET MAUI, and raised the company website from the top 20 to the top 5 on Google for its target keywords.
-  timeSaved: 20
 
 - company: DXC Technology
   role: Japanese-speaking IT Outsourcing Service Consultant
   start: 2021-04
   end: 2022-11
   summary: I solved hardware and software issues for customers, and was the contact point between Japanese engineers and English-speaking developers. I automated a survey mail task, which cut its time by 75%, and received the Japan Sub-Region Off-Shore Award in 2022.
-  timeSaved: 75

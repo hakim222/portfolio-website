@@ -10,21 +10,39 @@ links:
     url: https://www.linkedin.com/in/hakim-azizan-65878b145/
   - label: GitHub
     url: https://github.com/hakim222
+  - label: X
+    url: https://x.com/hakimazizan98
+  - label: Instagram
+    url: https://instagram.com/hakim_azizan
+  - label: Facebook
+    url: https://facebook.com/hakim.powerhot
 
 seo:
-  title: Hakim 'Azizan, full-stack engineer
-  description: Full-stack engineer who works in English and Japanese, building websites, web portals and the APIs behind them.
-  shareImageAlt: Hakim 'Azizan, full-stack engineer, above a snowboarder on a mountain at dusk
+  title: Hakim 'Azizan, full-stack web developer
+  description: Full-stack web developer who works in English and Japanese, building websites, web portals and the APIs behind them.
+  shareImageAlt: Hakim 'Azizan, full-stack web developer, smiling outdoors with mountains behind
 
 hero:
-  introduction: I'm a full-stack engineer who works in English and Japanese. I look after the details that get lost between languages, teams and systems.
-  hint: Pull the blue mark out of my name to see why details matter.
+  introduction: I'm a full-stack web developer who works in English and Japanese. I look after the details that get lost between languages, teams and systems.
+  portrait:
+    src: portrait.jpg
+    alt: Hakim smiling outdoors in a cap and grey jacket, with mountains behind
 
 about:
   paragraphs:
     - "I started in IT support, where I learned to find the cause before suggesting a fix. Then I moved into building: .NET first, now front ends and the back ends behind them."
     - The mark in my name is a real letter, the Arabic ʿayn. Forms and databases often drop it, which is a good reason to notice small things.
-    - Away from work I snowboard and customise keyboards.
-
-contact:
-  text: Write to me in English, Japanese or Malay.
+    - Away from work I play video games, go hiking, and play futsal or volleyball at the weekend. I also own several keyboards that I customised myself.
+  photos:
+    - src: waterfall.jpg
+      alt: Hakim sitting on a log beside Shiraito Falls, a wide, low waterfall
+      caption: At Shiraito Falls in Karuizawa, Nagano, in 2019, the year I started at Tokai University.
+    - src: desk.jpg
+      alt: A desk with a white and grey custom keyboard, a light mouse and a strategy game on the monitor
+      caption: My desk, with one of my custom keyboards and a game on.
+    - src: hiking.jpg
+      alt: Ten friends in jackets and gloves on the rocky red summit of Mount Fuji in the morning sun
+      caption: On the summit of Mount Fuji with friends. It was summer, but still cold enough for jackets.
+    - src: snowboarding.jpg
+      alt: Six friends standing in the snow with their snowboards, with mountains behind
+      caption: There's no snow in Malaysia, so I tried snowboarding at Gala Yuzawa, Niigata, while studying in Japan.

@@ -1,0 +1,12 @@
+status: published
+order: 6
+category: game
+name: Destroid
+summary: A Windows game like Asteroids. Fly the ship and shoot the rocks before they hit you.
+image:
+  src: game.png
+  alt: A small spaceship surrounded by white asteroids on a black background
+role: Diploma project
+tools: [C++, DxLibrary]
+links:
+  code: https://github.com/hakim222/destroid

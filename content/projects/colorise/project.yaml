@@ -1,0 +1,12 @@
+status: published
+order: 4
+category: web
+name: Colorise
+summary: Generates random colour palettes and saves the ones you like to your account.
+image:
+  src: colorise.png
+  alt: Colorise showing a palette of five colours with a button to generate another
+role: Harvard CS50 project
+tools: [HTML, CSS, Python, Flask, Bootstrap, SQLite]
+links:
+  code: https://github.com/hakim222/colorise

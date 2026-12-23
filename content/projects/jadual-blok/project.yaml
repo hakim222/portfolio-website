@@ -1,18 +1,21 @@
 # `status: draft` hides a project from the live site but shows it in `bun run dev`.
 # The case study page exists when case-study.mdx is in this folder.
+# `featured: true` gives a project the full width. `category` is web, hardware or game.
 status: published
 order: 1
+category: web
+featured: true
 name: Jadual Blok
 headline: From an hour to five minutes
 summary: A school used to edit its timetable by hand in a spreadsheet the day before. This app shares the classes out fairly and keeps every open device in sync.
-change:
-  before: Before, an hour
-  after: Now, five minutes
+image:
+  src: overview.png
+  alt: Jadual Blok with teachers ticked as available above a filled timetable
 role: Design and development
 team: Just me, with AI coding agents
 start: 2026-10
 end: 2026-12
-tools: [Svelte 5, TypeScript, Cloudflare Workers, D1, Durable Objects]
+tools: [Svelte 5, TypeScript, Cloudflare]
 links:
   demo: https://jadualblok-test.hazizan22.workers.dev/
   code: https://github.com/hakim222/jadualBlok

@@ -4,6 +4,9 @@
   course: Bachelor of Engineering, Applied Computer Engineering
   start: 2019
   end: 2021
+  photo:
+    src: graduation.jpg
+    alt: Hakim smiling in a dark suit on graduation day, holding a framed degree certificate
 
 - school: UniKL, Malaysia
   course: Diploma in Electrical and Electronics Engineering

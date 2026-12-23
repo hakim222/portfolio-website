@@ -1,5 +1,4 @@
 import { expect, test } from "bun:test";
-import { stripMarks } from "@/components/details/strip-marks";
 import { formatDate } from "@/lib/dates";
 import { fill } from "@/lib/text";
 
@@ -10,8 +9,4 @@ test("formats dates", () => {
 
 test("fills placeholders", () => {
   expect(fill("{count} left", { count: 3 })).toBe("3 left");
-});
-
-test("strips the marks that change meaning", () => {
-  expect(stripMarks("Hakim 'Azizan.")).toBe("Hakim Azizan");
 });

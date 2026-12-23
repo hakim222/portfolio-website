@@ -1,69 +1,66 @@
 import { cn } from "cn";
-import Link from "next/link";
 import { Section } from "@/components/layout/section";
-import { TextLink } from "@/components/ui/text-link";
+import { Badge } from "@/components/ui/badge";
+import { FilterGrid } from "@/components/ui/filter-grid";
+import { Picture } from "@/components/ui/picture";
+import { ProjectLinks } from "@/components/ui/project-links";
+import { TechList } from "@/components/ui/tech-list";
 import type { Content, Project, Ui } from "@/lib/content";
 
 export function Work({ projects, ui }: Pick<Content, "projects" | "ui">) {
   return (
     <Section id="work" heading={ui.work.heading}>
-      <div className="grid gap-(--space-5)">
-        {projects.map((project) => (
-          <ProjectEntry key={project.slug} project={project} labels={ui.work} />
-        ))}
-      </div>
+      <FilterGrid
+        label={ui.work.filter}
+        options={ui.work.categories}
+        items={projects.map((project) => ({
+          id: project.slug,
+          category: project.category,
+          content: <ProjectEntry project={project} labels={ui.work} />,
+        }))}
+      />
     </Section>
   );
 }
 
 function ProjectEntry({ project, labels }: { project: Project; labels: Ui["work"] }) {
-  const { slug, name, summary, change, role, tools, links, hasCaseStudy } = project;
-  const destinations = [
-    { label: labels.demo, href: links.demo },
-    { label: labels.code, href: links.code },
-    { label: labels.caseStudy, href: hasCaseStudy ? `/work/${slug}` : undefined },
-  ].filter((link): link is { label: string; href: string } => Boolean(link.href));
+  const { slug, name, summary, image, role, tools, featured } = project;
 
   return (
     <article
-      data-columns
-      className="grid grid-cols-1 gap-x-(--space-8) gap-y-(--space-5) rounded-tr-media bg-surface-raised px-(--space-4) py-(--space-5) md:p-(--space-6) lg:grid-cols-[7fr_5fr]"
+      data-reveal
+      className={cn(
+        "flex min-w-0 flex-col overflow-clip rounded-tr-media bg-surface-raised",
+        featured && "md:col-span-2 lg:grid lg:grid-cols-[7fr_5fr]",
+      )}
     >
-      <div className="grid min-w-0 content-start gap-(--space-3)">
-        <h3 className="text-h2">{name}</h3>
+      <div className={cn("overflow-clip", featured && "lg:order-last")}>
+        <Picture
+          folder={`projects/${slug}`}
+          {...image}
+          sizes={featured ? "(width >= 62.5rem) 45rem, 90vw" : "(width >= 47.5rem) 45vw, 90vw"}
+          className={cn(
+            "reveal-image aspect-[15/8] w-full object-cover object-left-top",
+            featured && "lg:aspect-auto lg:h-[30rem]",
+          )}
+        />
+      </div>
+      <div
+        className={cn(
+          "flex min-w-0 grow flex-col gap-(--space-4) p-(--space-5) md:p-(--space-6)",
+          featured && "lg:justify-center",
+        )}
+      >
+        <div className="grid gap-(--space-3)">
+          {role && <Badge>{role}</Badge>}
+          <h3 className={featured ? "text-h1" : "text-h2"}>{name}</h3>
+        </div>
         <p className="max-w-(--size-measure)">{summary}</p>
-        <div className="flex flex-wrap gap-x-(--space-5)">
-          {destinations.map(({ label, href }) => (
-            <TextLink key={href} asChild>
-              <Link href={href}>
-                {label}
-                <span className="sr-only">, {name}</span>
-              </Link>
-            </TextLink>
-          ))}
+        <TechList items={tools} />
+        <div className={cn("pt-(--space-2)", !featured && "mt-auto")}>
+          <ProjectLinks project={project} labels={labels} showCaseStudy />
         </div>
       </div>
-      <div className="grid min-w-0 content-start gap-(--space-4)">
-        {change && <ChangeBars {...change} />}
-        <p className="text-text-secondary">
-          {role}
-          <br />
-          {tools.join(", ")}
-        </p>
-      </div>
     </article>
-  );
-}
-
-function ChangeBars({ before, after }: NonNullable<Project["change"]>) {
-  const bar = "flex min-h-10 items-center px-(--space-3) whitespace-nowrap";
-  return (
-    <div className="grid w-full gap-(--space-1) font-medium">
-      <span className={cn(bar, "bg-surface-field text-text-on-field")}>{before}</span>
-      <span className="flex">
-        <span className="w-1/12 bg-accent-mark" />
-        <span className={bar}>{after}</span>
-      </span>
-    </div>
   );
 }

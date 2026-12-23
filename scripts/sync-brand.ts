@@ -5,12 +5,8 @@ const kit = resolve(process.env.BRAND_KIT_PATH ?? "../personal-brand-kit");
 
 const copies = [
   ["dist/tokens.css", "src/styles/tokens.css"],
-  ["art/slope.svg", "src/assets/brand/slope.svg"],
-  ["art/pines.svg", "src/assets/brand/pines.svg"],
-  ["art/keyboard.svg", "src/assets/brand/keyboard.svg"],
   ["logo/monogram-on-dark.svg", "src/assets/brand/monogram.svg"],
   ["logo/wordmark-on-dark.svg", "src/assets/brand/wordmark.svg"],
-  ["art/share-en.png", "public/share-en.png"],
   ["logo/favicon.svg", "public/favicon.svg"],
   ["logo/favicon-32.png", "public/favicon-32.png"],
   ["logo/apple-touch-icon.png", "public/apple-touch-icon.png"],

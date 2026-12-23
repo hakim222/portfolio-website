@@ -1,54 +1,47 @@
-import { InlineSvg } from "@/components/artwork/inline-svg";
-import { SceneMotion } from "@/components/artwork/scene-motion";
-import { NameMark } from "@/components/details/name-mark";
 import { Button } from "@/components/ui/button";
-import { TextLink } from "@/components/ui/text-link";
+import { Picture } from "@/components/ui/picture";
 import type { Content } from "@/lib/content";
 
 export function Hero({ site, ui }: Pick<Content, "site" | "ui">) {
   return (
-    <div className="gutter relative isolate overflow-clip md:min-h-[calc(clamp(46rem,100svh,62rem)-var(--size-header))]">
-      <div className="content">
-        <div className="grid justify-items-start gap-(--space-5) pt-(--space-6) md:pt-[clamp(2rem,9svh,6rem)]">
+    <div className="gutter relative overflow-clip md:grid md:min-h-[calc(clamp(40rem,100svh,58rem)-var(--size-header))] md:items-center">
+      <div className="content w-full">
+        <div className="grid justify-items-start gap-(--space-5) py-(--space-7) md:w-[52%] md:py-(--space-8)">
           <h1 className="name" aria-label={site.name}>
-            <NameArtwork markLabel={ui.details.pull} />
+            <NameArtwork />
           </h1>
           <p className="max-w-[27em] text-lead">{site.hero.introduction}</p>
-          <div className="flex flex-wrap items-center gap-x-(--space-5) gap-y-(--space-3)">
+          <div className="flex flex-wrap items-center gap-(--space-3)">
             <Button asChild>
               <a href="#work">{ui.hero.seeWork}</a>
             </Button>
-            <TextLink href="#contact" className="font-medium text-text-primary">
-              {ui.hero.contact}
-            </TextLink>
+            <Button asChild variant="secondary">
+              <a href={`mailto:${site.email}`}>{ui.hero.contact}</a>
+            </Button>
           </div>
-          <p className="max-w-[32em]">{site.hero.hint}</p>
         </div>
       </div>
-      <SceneMotion>
-        <InlineSvg
-          name="slope"
-          className="-mx-[max(5vw,16px)] -z-10 block h-[max(25rem,56.25vw)] w-[calc(100%+2*max(5vw,16px))] max-w-none md:absolute md:inset-0 md:mx-0 md:h-[calc(100%+2px)] md:w-full"
-        />
-      </SceneMotion>
+      <Picture
+        folder="photos"
+        {...site.hero.portrait}
+        isPriority
+        sizes="(width >= 47.5rem) 50vw, 100vw"
+        className="hero-portrait"
+      />
     </div>
   );
 }
 
-function NameArtwork({ markLabel }: { markLabel: string }) {
+function NameArtwork() {
   return (
     <>
-      <span>
-        <svg viewBox="0 0 384 104" aria-hidden="true">
-          <path fillRule="evenodd" d={HAKIM} />
-        </svg>
-      </span>
-      <span>
-        <svg viewBox="0 0 422 104" aria-hidden="true">
-          <path fillRule="evenodd" d={AZIZAN} />
-        </svg>
-        <NameMark label={markLabel} />
-      </span>
+      <svg viewBox="0 0 384 104" aria-hidden="true">
+        <path fillRule="evenodd" d={HAKIM} />
+      </svg>
+      <svg viewBox="0 0 422 104" aria-hidden="true">
+        <path fillRule="evenodd" d={AZIZAN} />
+        <path d="M2.5 0L23.5 0L11 36L0 36Z" className="fill-accent-mark" />
+      </svg>
     </>
   );
 }

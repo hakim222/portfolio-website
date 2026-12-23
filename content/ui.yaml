@@ -2,6 +2,7 @@
 
 nav:
   main: Main
+  breadcrumb: Breadcrumb
   skip: Skip to content
   home: Hakim 'Azizan, home
   work: Work
@@ -14,7 +15,7 @@ hero:
   contact: Contact me
 
 work:
-  heading: Work
+  heading: Work and Projects
   demo: Demo
   code: GitHub
   caseStudy: Case study
@@ -24,35 +25,31 @@ work:
   team: Team
   tools: Tools
   links: Links
+  filter: Show projects
+  categories:
+    all: All
+    web: Web apps
+    hardware: Hardware
+    game: Games
 
 experience:
   heading: Experience
   education: Education
-  skills: Skills
-  timeBefore: Time before
-  timeAfter: Time after, {percent}% less
+
+skills:
+  heading: Skills
 
 about:
   heading: About me
-  keyboard: Type on your own keyboard and this one answers.
+  openPhoto: Enlarge photo
+  closePhoto: Close
+  previousPhoto: Previous photo
+  nextPhoto: Next photo
 
-contact:
-  heading: Get in touch
+footer:
+  email: Email
+  copyright: © {year} Hakim 'Azizan. All rights reserved.
 
 notFound:
   heading: This page doesn't exist
   link: Go to the home page
-
-details:
-  pull: Pull the apostrophe out of the name
-  region: Missing details
-  missingOne: 1 detail is missing.
-  missing: "{count} details are missing."
-  restore: Put everything back
-  names:
-    marks: Small marks
-    type: Typeface
-    space: Spacing
-    contrast: Contrast
-    measure: Line length
-    shape: Alignment

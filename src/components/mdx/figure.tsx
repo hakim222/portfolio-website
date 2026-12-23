@@ -1,25 +1,15 @@
-import { join } from "node:path";
-import sharp from "sharp";
-import { imageVariants } from "@/lib/content/images";
+import { Picture } from "@/components/ui/picture";
 
 export type FigureProps = { src: string; alt: string; caption?: string };
 
-export async function Figure({ project, src, alt, caption }: FigureProps & { project: string }) {
-  const { width, height } = await sharp(
-    join(process.cwd(), "content/projects", project, src),
-  ).metadata();
-  const variants = imageVariants(project, src, width);
-
+export function Figure({ project, src, alt, caption }: FigureProps & { project: string }) {
   return (
     <figure className="my-(--space-6) max-w-[60rem]">
-      <img
-        src={variants.at(-1)?.url}
-        srcSet={variants.map((variant) => `${variant.url} ${variant.width}w`).join(", ")}
-        sizes="(width >= 62.5rem) 60rem, 90vw"
-        width={width}
-        height={height}
+      <Picture
+        folder={`projects/${project}`}
+        src={src}
         alt={alt}
-        loading="lazy"
+        sizes="(width >= 62.5rem) 60rem, 90vw"
         className="h-auto w-full rounded-tr-media"
       />
       {caption && (

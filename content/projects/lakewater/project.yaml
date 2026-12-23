@@ -1,0 +1,12 @@
+status: published
+order: 5
+category: hardware
+name: Lakewater Quality Monitoring System
+summary: Wireless sensors measure the acidity and cloudiness of lake water and show both on a live dashboard.
+image:
+  src: monitor.png
+  alt: A dashboard with acidity and turbidity readings for two sensors, and a map of where they are
+role: Internship project
+tools: [C++, Arduino, Processing 3]
+links:
+  code: https://github.com/hakim222/lakewater

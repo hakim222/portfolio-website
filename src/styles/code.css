@@ -1,0 +1,13 @@
+.shiki {
+  --shiki-background: var(--color-surface-raised);
+  --shiki-foreground: var(--color-text-primary);
+  --shiki-token-keyword: #91ccf6;
+  --shiki-token-string: #f3cf8e;
+  --shiki-token-string-expression: #f3cf8e;
+  --shiki-token-constant: #f5b0a1;
+  --shiki-token-function: #b9e3b4;
+  --shiki-token-parameter: #eaeff5;
+  --shiki-token-punctuation: #c3dff7;
+  --shiki-token-comment: #a9b8d3;
+  --shiki-token-link: #91ccf6;
+}

@@ -6,6 +6,7 @@ summary: A game for two people in the terminal. Players take turns by typing coo
 image:
   src: game.png
   alt: A terminal showing the game title, two player names and an empty board
+role: Gaming side project
 start: 2022-03
 end: 2022-03
 tools: [Python]

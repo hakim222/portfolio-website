@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { DateRange } from "@/components/layout/date-range";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { CaseStudyBody } from "@/components/mdx/case-study-body";
+import { MdxBody } from "@/components/mdx/mdx-body";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { ProjectLinks } from "@/components/ui/project-links";
@@ -52,8 +52,8 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
                 current={project.name}
               />
               <h1 className="mb-(--space-6) text-h1">{project.headline ?? project.name}</h1>
-              <Facts project={project} labels={ui.work} />
-              <CaseStudyBody slug={project.slug} />
+              <Facts project={project} ui={ui} />
+              <MdxBody folder={`projects/${project.slug}`} file="case-study.mdx" />
             </article>
             <Button asChild variant="secondary" className="mt-(--space-7)">
               <Link href="/#work">{ui.work.allWork}</Link>
@@ -61,14 +61,15 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           </main>
         </div>
       </div>
-      <SiteFooter site={site} labels={ui.footer} />
+      <SiteFooter site={site} ui={ui} />
     </>
   );
 }
 
-type FactsProps = { project: Project; labels: Ui["work"] };
+type FactsProps = { project: Project; ui: Ui };
 
-function Facts({ project, labels }: FactsProps) {
+function Facts({ project, ui }: FactsProps) {
+  const labels = ui.work;
   const { role, team, tools, links, start, end } = project;
   return (
     <dl className="mb-(--space-7) grid gap-(--space-5) bg-surface-raised p-(--space-5) md:grid-cols-2 lg:grid-cols-4">
@@ -85,7 +86,7 @@ function Facts({ project, labels }: FactsProps) {
       {(links.demo || links.code) && (
         <Fact term={labels.links}>
           <div className="mt-(--space-2)">
-            <ProjectLinks project={project} labels={labels} />
+            <ProjectLinks project={project} ui={ui} />
           </div>
         </Fact>
       )}

@@ -14,7 +14,10 @@ Everything you read on the site is in `content/`. Edit a file, check it with `bu
 | Skills                                 | `content/skills.yaml`      |
 | Buttons and labels                     | `content/ui.yaml`          |
 | Projects                               | `content/projects/<name>/` |
+| Articles                               | `content/articles/<name>/` |
 | Photos                                 | `content/photos/`          |
+| Company and university logos           | `content/logos/`           |
+| Resume                                 | `public/` (keep the name)  |
 
 A missing text, an impossible date or an unknown field stops the build and names the file.
 
@@ -24,6 +27,12 @@ A missing text, an impossible date or an unknown field stops the build and names
 2. Edit `project.yaml`. Use `order` to place it, `featured: true` to show it at full width, `image` for its picture, `links` for its demo and GitHub addresses, and `status: draft` to hide it from the live site.
 3. For a case study page, write `case-study.mdx`. Without it, the project appears on the home page only.
 4. Put images in the same folder and show them with `<Figure src="name.png" alt="..." caption="..." />`. They are resized for you.
+
+### Add an article
+
+1. Copy a folder in `content/articles/`. The folder name becomes the address: `/articles/<name>`.
+2. Edit `article.yaml` for the title, summary, date and picture. The newest date comes first, and `status: draft` hides it from the live site.
+3. Write the text in `article.mdx`. Images work the same way as in a case study, and `<Arabic>...</Arabic>` shows Arabic text on its own large line. Code blocks marked `js` or `sql` are coloured; add other languages in `src/components/mdx/mdx-body.tsx`. `content/articles/ai-slop` shows the other blocks you can use: `<MarkedFigure>`, `<BarChart>`, `<Compare>`, `<Stages>`, `<Points>`, `<Ratio>`, `<Checklist>`, `<Highlight>` and `<Platforms>`.
 
 Photos are published as they are, so remove location data before adding one.
 
@@ -70,7 +79,7 @@ In the Cloudflare dashboard, create a Worker from this GitHub repository, then s
 
 Every push to `main` then updates the site. If the address changes, update `url` in `content/site.yaml`.
 
-Let Cloudflare do the build. On Windows, Next.js gives some prefetch files the wrong name, so links still work but load without prefetching.
+Let Cloudflare do the build. On Windows, Next.js gives some prefetch files the wrong name, so in `bun run preview` a page can open empty after several visits. Refresh to fix it. The live site is built on Linux and isn't affected.
 
 ## If packages go missing on Windows
 

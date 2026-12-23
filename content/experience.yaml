@@ -1,18 +1,21 @@
 # Newest first. Dates are YYYY-MM; leave out `end` for a current job.
-# `summary` is optional.
+# `summary` and `logo` are optional. Logos are square files in content/logos/.
 
 - company: Diverta Asia
+  logo: diverta.png
   role: Front-end Web Developer
   start: 2024-12
   summary: I build corporate websites and internal portals for Japanese companies, contributing to about 16 projects so far, and design the content structures and APIs behind them in Kuroco CMS. I've raised Lighthouse performance scores from 70 to over 90 and cut static build time from 5 to 3 minutes.
 
 - company: Kuala Lumpur Creative Vision
+  logo: klcv.png
   role: Japanese-speaking Software Engineer
   start: 2023-04
   end: 2024-12
   summary: I built a web app with .NET Core and Oracle DB that manages content for a retail membership app, which cut operation time by 20%. I also built a membership app's interface in .NET MAUI, and raised the company website from the top 20 to the top 5 on Google for its target keywords.
 
 - company: DXC Technology
+  logo: dxc.png
   role: Japanese-speaking IT Outsourcing Service Consultant
   start: 2021-04
   end: 2022-11

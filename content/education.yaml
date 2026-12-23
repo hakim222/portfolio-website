@@ -1,6 +1,8 @@
 # Newest first. Dates are YYYY or YYYY-MM.
+# `logo` is optional. Logos are square files in content/logos/.
 
 - school: Tokai University, Japan
+  logo: tokai.png
   course: Bachelor of Engineering, Applied Computer Engineering
   start: 2019
   end: 2021
@@ -9,6 +11,7 @@
     alt: Hakim smiling in a dark suit on graduation day, holding a framed degree certificate
 
 - school: UniKL, Malaysia
+  logo: unikl.png
   course: Diploma in Electrical and Electronics Engineering
   start: 2016
   end: 2019

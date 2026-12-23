@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Ui } from "@/lib/content";
 
-const SECTIONS = ["work", "experience", "about", "contact"] as const;
+const SECTIONS = ["work", "experience", "articles", "about"] as const;
 
 type SiteNavProps = { labels: Ui["nav"]; current?: (typeof SECTIONS)[number] };
 

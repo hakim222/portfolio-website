@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
 import {
+  articleSchema,
   educationSchema,
   experienceSchema,
   projectSchema,
@@ -12,7 +13,6 @@ import {
 } from "./schema";
 
 const CONTENT = join(process.cwd(), "content");
-const PROJECTS = join(CONTENT, "projects");
 
 export function parseContent<Schema extends z.ZodType>(
   schema: Schema,
@@ -30,17 +30,25 @@ function readYaml<Schema extends z.ZodType>(schema: Schema, file: string) {
   return parseContent(schema, readFileSync(join(CONTENT, file), "utf8"), file);
 }
 
-const caseStudyPath = (slug: string) => join(PROJECTS, slug, "case-study.mdx");
+const subfolders = (folder: string) =>
+  readdirSync(join(CONTENT, folder), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map(({ name }) => name);
 
 function loadProjects() {
-  return readdirSync(PROJECTS, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map(({ name: slug }) => ({
+  return subfolders("projects")
+    .map((slug) => ({
       ...readYaml(projectSchema, `projects/${slug}/project.yaml`),
       slug,
-      hasCaseStudy: existsSync(caseStudyPath(slug)),
+      hasCaseStudy: existsSync(join(CONTENT, "projects", slug, "case-study.mdx")),
     }))
     .sort((a, b) => a.order - b.order);
+}
+
+function loadArticles() {
+  return subfolders("articles")
+    .map((slug) => ({ ...readYaml(articleSchema, `articles/${slug}/article.yaml`), slug }))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export function loadContent() {
@@ -51,9 +59,10 @@ export function loadContent() {
     education: readYaml(educationSchema, "education.yaml"),
     skills: readYaml(skillsSchema, "skills.yaml"),
     projects: loadProjects(),
+    articles: loadArticles(),
   };
 }
 
-export function readCaseStudy(slug: string) {
-  return readFileSync(caseStudyPath(slug), "utf8");
+export function readMdx(folder: string, file: string) {
+  return readFileSync(join(CONTENT, folder, file), "utf8");
 }

@@ -58,7 +58,7 @@
       }
     },
     {
-      "includes": ["src/components/mdx/case-study-body.tsx"],
+      "includes": ["src/components/mdx/mdx-body.tsx"],
       "linter": {
         "rules": {
           "correctness": {

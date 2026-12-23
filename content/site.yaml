@@ -22,6 +22,9 @@ seo:
   description: Full-stack web developer who works in English and Japanese, building websites, web portals and the APIs behind them.
   shareImageAlt: Hakim 'Azizan, full-stack web developer, smiling outdoors with mountains behind
 
+# The file is in public/. Replace it there and keep the same name.
+resume: /hakim-azizan-resume.pdf
+
 hero:
   introduction: I'm a full-stack web developer who works in English and Japanese. I look after the details that get lost between languages, teams and systems.
   portrait:

@@ -10,6 +10,7 @@ export function Tooltip({ label, children }: { label: string; children: ReactNod
         <TooltipParts.Trigger asChild>{children}</TooltipParts.Trigger>
         <TooltipParts.Portal>
           <TooltipParts.Content
+            side="bottom"
             sideOffset={4}
             className="z-20 rounded-control bg-action-background px-(--space-3) py-(--space-1) font-medium text-action-text text-small"
           >

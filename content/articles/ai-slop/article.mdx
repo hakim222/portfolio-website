@@ -1,0 +1,197 @@
+Scroll through TikTok, Instagram or Shopee for a few minutes. The same calm voice reads the same kind of script over the same kind of clip. Then open a few new websites, and you could swap their logos without anyone noticing.
+
+There is too much of this now, and it has a name: AI slop.
+
+## What is AI slop?
+
+Merriam-Webster made "slop" its [word of the year for 2025](https://techcrunch.com/2025/12/15/merriam-webster-names-slop-the-word-of-the-year/). In short, it means poor digital content, usually made in bulk with AI.
+
+AI alone doesn't make something slop. I use AI when I build, and I used it to help write this article.
+
+<Highlight>Slop is what comes out when nobody chose anything, checked anything or had anything to say.</Highlight>
+
+And there is a lot of it. Kapwing, a video editing company, opened new accounts and sorted the first 500 videos each one was shown. It counted [104 AI-made videos on YouTube Shorts](https://www.kapwing.com/blog/ai-slop-report-the-global-rise-of-low-quality-ai-videos/) in late 2025, and [294 on TikTok](https://thenextweb.com/news/tiktok-ai-slop-59-percent-new-users-kapwing-study) in May 2026.
+
+<BarChart
+  title="AI-made videos in the first 500 shown"
+  total={500}
+  bars={[
+    { name: "YouTube Shorts", note: "Late 2025", value: 104, label: "104 videos, or 21%" },
+    { name: "TikTok", note: "May 2026", value: 294, label: "294 videos, or 59%" },
+  ]}
+/>
+
+That's one test account on each app, judged by people, so read it as a snapshot. It still matches what I see when I scroll.
+
+## What it looks like
+
+### Videos and voices
+
+<Platforms names={["TikTok", "Instagram", "Shopee", "YouTube Shorts"]} />
+
+The Shopee affiliate video is the easiest one to spot. A few product pictures zoom in and out while an AI voice reads the listing back to you. Nobody holds the product, and nobody says what's wrong with it. TikTok and Reels have their own versions: "five facts you didn't know" with no source, or a sad story about a person who never existed.
+
+<Figure
+  src="same-video.png"
+  alt="Three drawn phone screens showing a bag, a bottle and a fan. All three have the same captions: You NEED this, a total GAME CHANGER, Link in bio."
+  caption="Three products, one script. I made these up, but you've probably scrolled past them."
+/>
+
+### Images and product ads
+
+The skin is too smooth, the light is always golden and the text on the packaging is nearly a word. The model changes, but only a little: new hair, new skin tone, same face and same smile.
+
+<Figure
+  src="same-face.png"
+  alt="Three drawn adverts for a serum, a coffee and vitamins. Each has a different woman with the same face and smile, golden light and a misspelled product name."
+  caption="Drawn to show the pattern. Read the product names twice."
+/>
+
+There's no brand identity, no mascot and no sign of who made it. Cover the logo and it could be selling anything.
+
+The bigger problem is that the picture can lie. AI can put a lamp beside a sofa without knowing how tall the lamp is, and the buyer finds out when the box arrives.
+
+<Figure
+  src="ad-and-delivery.png"
+  alt="On the left, a glowing floor lamp taller than the sofa beside it. On the right, the same lamp is 15 centimetres tall and stands next to a mug."
+  caption="Size is one of the easiest things to get wrong, and one of the hardest to notice in a picture."
+/>
+
+This happens to real people. Bellingcat wrote about ["crystal" mugs that looked nothing like the listing](https://www.bellingcat.com/resources/2025/03/25/detecting-ai-products) when they arrived. NPR spoke to a shopper whose [quilted jacket turned out to be a printed picture of one](https://www.wusf.org/2023-12-22/more-online-sellers-are-using-ai-generated-images-so-what-you-buy-may-look-different). If you sell something, show a real photo with a hand or a ruler in it.
+
+### Websites and components
+
+You've probably seen both of these pages:
+
+<MarkedFigure
+  src="same-page.png"
+  alt="Two mock landing pages with the same layout, with five parts circled. One is cream and brown, the other near-black with purple accents."
+  marks={[
+    { x: 24.4, y: 12.6, width: 21, height: 11, note: "A pill above the headline that announces nothing." },
+    { x: 75.6, y: 30, width: 23, height: 12, note: "Half of the headline in a second colour." },
+    { x: 24.4, y: 49.4, width: 32, height: 14, note: "Two buttons that say \"Get started\" and \"Learn more\", whatever the product is." },
+    { x: 3.3, y: 75.6, width: 3, height: 34, note: "A coloured line down the left of every card." },
+    { x: 75.6, y: 75.6, width: 47, height: 35, note: "Three matching cards with thin outlines: fast, simple, secure." },
+  ]}
+/>
+
+I made both pages up to show how the pattern looks in 2026. The colours change, but the page doesn't.
+
+None of these is wrong. This site has a dark background, rounded labels and cards too. The question is whether someone chose them for a reason, or whether they were simply what came out first.
+
+### Code
+
+Slop in code is harder to see, because it often runs. Compare these two:
+
+<Compare label="Two versions of the same function">
+<Version name="First result">
+
+```js
+// Function to calculate the average rating
+function calculateAverageRating(reviews) {
+  // Initialize the total to zero
+  let total = 0;
+  // Loop through all of the reviews
+  for (let i = 0; i < reviews.length; i++) {
+    // Add the rating to the total
+    total = total + reviews[i].rating;
+  }
+  // Return the average rating
+  return total / reviews.length;
+}
+
+calculateAverageRating([]); // NaN
+```
+
+</Version>
+<Version name="After someone checked">
+
+```js
+function averageRating(reviews) {
+  if (reviews.length === 0) return null;
+  const total = reviews.reduce((sum, { rating }) => sum + rating, 0);
+  return total / reviews.length;
+}
+
+averageRating([]); // null, so the page can say "No reviews yet"
+```
+
+</Version>
+</Compare>
+
+The first one repeats every line as a comment and works in the demo. Then a product with no reviews shows a rating of "NaN". The second one is shorter, but the length isn't the point. Somebody asked what happens when the list is empty.
+
+In a bigger project, you also find the same helper three times under different names, and nobody on the team can explain why.
+
+## Slop is a moving target
+
+The examples above will go out of date. Every style goes through the same four stages:
+
+<Stages
+  items={[
+    { title: "Fresh", text: "Someone makes it for a reason." },
+    { title: "Copied", text: "It works, so others follow." },
+    { title: "Default", text: "Tools suggest it first." },
+    { title: "Tired", text: "People stop seeing it." },
+  ]}
+/>
+
+Purple gradients went through this, and cream and brown cards are going through it now. Once everyone avoids a look, it can feel fresh again.
+
+It also depends on the tool. Each AI model learned from different examples, so each has its own habits, and a vague request brings them out.
+
+That's why "does this look like AI?" is a weak test. Next year's answer will be different. I'd rather ask this:
+
+<Highlight>Why does it look like this, and could it belong to anyone else?</Highlight>
+
+Creativity helps with the second half, but it needs a reason behind it. A plain white checkout page isn't slop if it's plain so that people can pay quickly. A wild layout nobody can use isn't better just because it's different.
+
+## Why it happens
+
+<Points
+  items={[
+    { title: "It's fast and easy", text: "A video that took a day now takes minutes. People take that speed for granted and pay for it with quality. Often they just want the thing done and posted." },
+    { title: "It can make money", text: "Views and affiliate links pay by volume. If one video in a hundred does well, making a hundred cheap ones looks like a plan." },
+    { title: "AI gives you the usual answer", text: "These tools learn from what already exists. Ask for \"a modern landing page\" and you get the most typical one, just like the last person who asked." },
+    { title: "Nobody checks", text: "AI can be wrong and still sound sure. When the goal is to post today, the facts are the first thing people skip." },
+  ]}
+/>
+
+## What it costs
+
+**Design fatigue.** When everything looks the same, people stop looking. Your work can be neat and still be invisible.
+
+**Trust.** One made-up fact or one product that doesn't match its picture makes people doubt the rest, including the parts you worked hard on.
+
+**Reach and income.** YouTube doesn't allow channels to earn from [mass-produced or repetitive videos](https://support.google.com/youtube/answer/1311392?hl=en). Google treats [pages generated in bulk to climb the rankings](https://developers.google.com/search/docs/essentials/spam-policies), without helping anyone, as spam.
+
+**Other people's time.** Someone has to fix what looked finished but wasn't.
+
+<Ratio count={4} total={10} value="40%">
+
+of 1,150 US desk workers said they had received AI-made work in the past month that looked finished but wasn't useful, in a [2025 survey](https://www.betterup.com/workslop).
+
+</Ratio>
+
+## How to avoid making it
+
+Before you publish, go through this list:
+
+<Checklist
+  progress="{done} of {total} checked"
+  items={[
+    { title: "Know what you want to say first", text: "If you can't put it in one sentence, AI can't find it for you." },
+    { title: "Add something only you have", text: "Use your own photo, your own numbers, your own mistake. Hold the product. Record your own voice, even if it isn't perfect." },
+    { title: "Give it your brand, not an adjective", text: "\"Modern and clean\" gets you the average. Your colours, your typeface, your mascot and examples you dislike get you closer to something that's yours." },
+    { title: "Question the first result", text: "For every pill, card and gradient, ask what it's for. If the answer is \"it was there\", remove it." },
+    { title: "Check every fact", text: "Open the source and read it. If there isn't one, cut the claim." },
+    { title: "Do the logo test", text: "Cover the logo. If it could belong to anyone, it isn't finished." },
+    { title: "Make less", text: "One useful post is worth more than thirty that nobody remembers." },
+  ]}
+/>
+
+The mark in my logo is my own example of adding something only you have. It comes from [my own name](/articles/why-my-name-breaks-forms), so it wouldn't mean anything on someone else's site.
+
+## Use the speed for something
+
+AI saves time, and that's a good thing. What matters is where the saved time goes. If it goes into making more, you get slop. If it goes into thinking, checking and trying a stranger idea, you get something people might remember.

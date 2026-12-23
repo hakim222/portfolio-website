@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { getContent } from "@/lib/content";
+import { existsSync } from "node:fs";
+import { getContent, readMdx } from "@/lib/content";
 import { parseContent } from "@/lib/content/load";
 import { experienceSchema } from "@/lib/content/schema";
 
@@ -8,6 +9,16 @@ describe("content files", () => {
     const { projects } = getContent();
     expect(projects.length).toBeGreaterThan(0);
     expect(projects.every(({ status }) => status === "published")).toBe(true);
+  });
+
+  test("the resume file exists", () => {
+    expect(existsSync(`public${getContent().site.resume}`)).toBe(true);
+  });
+
+  test("every article has text", () => {
+    for (const { slug } of getContent().articles) {
+      expect(readMdx(`articles/${slug}`, "article.mdx").trim()).not.toBe("");
+    }
   });
 
   test("every project leads somewhere", () => {

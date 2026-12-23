@@ -9,7 +9,7 @@ export const viewport = { themeColor: "#172544", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <noscript>
           <style>{".loader { display: none }"}</style>

@@ -3,12 +3,19 @@
 nav:
   main: Main
   breadcrumb: Breadcrumb
+  onThisPage: On this page
   skip: Skip to content
   home: Hakim 'Azizan, home
   work: Work
   experience: Experience
+  articles: Articles
   about: About
-  contact: Contact
+
+newTab:
+  hint: opens in a new tab
+
+resume:
+  download: Download resume
 
 hero:
   seeWork: See my work
@@ -34,10 +41,17 @@ work:
 
 experience:
   heading: Experience
-  education: Education
+
+education:
+  heading: Education
 
 skills:
   heading: Skills
+
+articles:
+  heading: Articles
+  read: Read article
+  all: Back to articles
 
 about:
   heading: About me

@@ -1,0 +1,99 @@
+My full name is Muhammad Hakim Bin 'Azizan. Hakim is what people call me. "Bin" means "son of", and 'Azizan is my father's name, so I don't have a surname.
+
+In Arabic, Hakim 'Azizan is written like this:
+
+<Arabic>حكيم عزيزان</Arabic>
+
+Arabic reads from right to left, so my father's name is the word on the left, and it begins with the letter <span lang="ar" dir="rtl">ع</span>. That letter is the small mark before the A. It isn't decoration, and it isn't a typing mistake.
+
+## The mark is a letter
+
+The letter <span lang="ar" dir="rtl">ع</span> is called ʿayn. It's a consonant made deep in the throat, and English has nothing like it. When Arabic names are written in the Latin alphabet, ʿayn shrinks to a small mark that is easy to lose.
+
+<Highlight>Leave it out and you haven't tidied my father's name. You've dropped its first letter.</Highlight>
+
+## One name, four spellings
+
+There is a proper character for ʿayn, but it isn't on most keyboards, so people type whatever is close. Phones and word processors then make it "smart" by turning a straight apostrophe into a curly one.
+
+<Figure
+  src="marks.png"
+  alt="Four similar marks side by side, labelled apostrophe, closing quote, opening quote and ʿayn"
+  caption="They look alike, but Unicode counts only the last one as a letter. The other three are punctuation."
+/>
+
+I'm no better. My resume has the curly mark and this website has the straight one. To a person, that's the same name. To a computer comparing text, it's two different people.
+
+## Where it breaks
+
+### Forms that only accept letters
+
+This common check allows the letters A to Z and nothing else:
+
+```js
+/^[A-Za-z]+$/.test("'Azizan"); // false
+```
+
+It turns me away, along with every O'Brien and José. The Unicode version, `\p{L}`, accepts José but still refuses an apostrophe.
+
+### Code that fixes capital letters
+
+Many programs tidy a name by making its first character a capital. The first character of mine is the mark, so nothing happens and the A stays small: 'azizan.
+
+### Databases
+
+An apostrophe also marks the end of a piece of text in SQL. Paste my name straight into a query and it ends before it starts:
+
+```sql
+SELECT * FROM people WHERE name = ''Azizan'
+-- syntax error
+```
+
+This is more than an inconvenience. If my name can break a query by accident, someone else can break it on purpose. That's SQL injection.
+
+### Spreadsheets
+
+Type 'Azizan into an Excel cell and the mark disappears. Excel reads an apostrophe at the start as an instruction to treat the cell as text, then hides it.
+
+### Even this website
+
+The words on this site live in YAML files, where an apostrophe at the start opens a quotation. A line that begins with 'Azizan stops the whole site from building, so I left myself a note at the top of the file.
+
+### Try it yourself
+
+<NameCheck
+  label="Type a name"
+  start="'Azizan"
+  latin="Only A to Z"
+  unicode="Letters from any alphabet"
+  capital="Automatic capital letter"
+  accepted="Accepted"
+  refused="Refused"
+/>
+
+Nothing you type leaves this page.
+
+## What to do instead
+
+1. **Accept what people type.** Check that the name isn't empty and isn't absurdly long. Leave the characters alone.
+2. **Ask for one full name.** I have no surname, so "first name" and "last name" don't fit me. If you need to know what to call someone, ask that separately.
+3. **Store the name exactly as given.** Pass it to the database as a parameter, never by joining pieces of text. Then no character can break the query.
+4. **Be forgiving in search, not in storage.** Keep the real name, and compare a simplified copy.
+5. **Test with real names.** Try 'Azizan, O'Brien, José, 山田 and someone with only one name.
+
+For the fourth point, a few lines are enough:
+
+```js
+const MARKS = /['‘’ʼʿ`]/g;
+const searchKey = (name) => name.replace(MARKS, "").toLowerCase();
+
+searchKey("'Azizan") === searchKey("ʿAzizan"); // true
+```
+
+Now anyone can find me, whichever mark they type, and my name still appears the way I wrote it.
+
+## A small mark is still a letter
+
+A name is often the first thing a person gives your software. If the first reply is "invalid character", you've told them the system wasn't made with them in mind.
+
+To go further, read the W3C's guide to [personal names around the world](https://www.w3.org/International/questions/qa-personal-names) and Patrick McKenzie's [Falsehoods Programmers Believe About Names](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/).

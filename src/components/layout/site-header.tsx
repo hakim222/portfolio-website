@@ -7,7 +7,7 @@ import { SiteNav } from "./site-nav";
 type SiteHeaderProps = {
   labels: Ui["nav"];
   isHome?: boolean;
-  current?: "work";
+  current?: "work" | "articles";
 };
 
 export function SiteHeader({ labels, isHome = false, current }: SiteHeaderProps) {

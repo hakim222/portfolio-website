@@ -17,12 +17,14 @@
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@mdx-js/mdx": "^3.1.1",
+    "@shikijs/rehype": "^4.8.2",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "next": "16.5.3",
     "radix-ui": "^1.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "shiki": "^4.8.2",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
@@ -30,6 +32,7 @@
     "@biomejs/biome": "2.6.12",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/bun": "^1.5.0",
+    "@types/hast": "^3.0.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

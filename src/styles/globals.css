@@ -5,6 +5,7 @@
 @import "@fontsource/ibm-plex-sans/600.css";
 @import "./name.css";
 @import "./motion.css";
+@import "./code.css";
 
 @theme reference inline {
   --breakpoint-*: initial;
@@ -23,6 +24,7 @@
   --color-action-text: var(--color-action-text);
   --color-line-quiet: var(--color-line-quiet);
   --color-line-control: var(--color-line-control);
+  --color-callout: var(--color-callout);
 
   --text-h1: var(--font-size-h1);
   --text-h2: var(--font-size-h2);
@@ -38,12 +40,16 @@
 @layer base {
   :root {
     --size-header: 4.75rem;
+    --color-callout: #d63a3f;
   }
 
   html {
     scroll-padding-top: var(--size-header);
     background: var(--color-surface-ground);
-    scroll-behavior: smooth;
+
+    &:focus-within {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

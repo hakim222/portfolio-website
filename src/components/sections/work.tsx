@@ -16,14 +16,14 @@ export function Work({ projects, ui }: Pick<Content, "projects" | "ui">) {
         items={projects.map((project) => ({
           id: project.slug,
           category: project.category,
-          content: <ProjectEntry project={project} labels={ui.work} />,
+          content: <ProjectEntry project={project} ui={ui} />,
         }))}
       />
     </Section>
   );
 }
 
-function ProjectEntry({ project, labels }: { project: Project; labels: Ui["work"] }) {
+function ProjectEntry({ project, ui }: { project: Project; ui: Ui }) {
   const { slug, name, summary, image, role, tools, featured } = project;
 
   return (
@@ -58,7 +58,7 @@ function ProjectEntry({ project, labels }: { project: Project; labels: Ui["work"
         <p className="max-w-(--size-measure)">{summary}</p>
         <TechList items={tools} />
         <div className={cn("pt-(--space-2)", !featured && "mt-auto")}>
-          <ProjectLinks project={project} labels={labels} showCaseStudy />
+          <ProjectLinks project={project} ui={ui} showCaseStudy />
         </div>
       </div>
     </article>

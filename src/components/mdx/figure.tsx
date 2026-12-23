@@ -2,20 +2,18 @@ import { Picture } from "@/components/ui/picture";
 
 export type FigureProps = { src: string; alt: string; caption?: string };
 
-export function Figure({ project, src, alt, caption }: FigureProps & { project: string }) {
+export function Figure({ folder, src, alt, caption }: FigureProps & { folder: string }) {
   return (
-    <figure className="my-(--space-6) max-w-[60rem]">
+    <figure className="my-(--space-6)">
       <Picture
-        folder={`projects/${project}`}
+        folder={folder}
         src={src}
         alt={alt}
-        sizes="(width >= 62.5rem) 60rem, 90vw"
+        sizes="(width >= 47.5rem) 40rem, 90vw"
         className="h-auto w-full rounded-tr-media"
       />
       {caption && (
-        <figcaption className="mt-(--space-3) max-w-(--size-measure) text-small text-text-secondary">
-          {caption}
-        </figcaption>
+        <figcaption className="mt-(--space-3) text-small text-text-secondary">{caption}</figcaption>
       )}
     </figure>
   );

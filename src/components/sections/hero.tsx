@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Picture } from "@/components/ui/picture";
+import { SocialLinks } from "@/components/ui/social-links";
 import type { Content } from "@/lib/content";
 
 export function Hero({ site, ui }: Pick<Content, "site" | "ui">) {
@@ -19,6 +20,7 @@ export function Hero({ site, ui }: Pick<Content, "site" | "ui">) {
               <a href={`mailto:${site.email}`}>{ui.hero.contact}</a>
             </Button>
           </div>
+          <SocialLinks site={site} ui={ui} />
         </div>
       </div>
       <Picture

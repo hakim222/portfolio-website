@@ -25,6 +25,7 @@ export const siteSchema = z.strictObject({
   email: z.email(),
   links: z.array(z.strictObject({ label: z.enum(SOCIALS), url: z.url() })),
   seo: textGroup("title", "description", "shareImageAlt"),
+  resume: z.string().regex(/^\/[\w-]+\.pdf$/, "Use a PDF in public/, for example /resume.pdf"),
   hero: z.strictObject({ introduction: text, portrait: image }),
   about: z.strictObject({
     paragraphs: z.array(text).min(1),
@@ -36,6 +37,7 @@ export const experienceSchema = z.array(
   z
     .strictObject({
       company: text,
+      logo: text.optional(),
       role: text,
       ...period,
       summary: text.optional(),
@@ -47,6 +49,7 @@ export const educationSchema = z.array(
   z
     .strictObject({
       school: text,
+      logo: text.optional(),
       course: text,
       ...period,
       summary: text.optional(),
@@ -80,8 +83,28 @@ export const projectSchema = z
   })
   .refine(endsAfterStart, periodError);
 
+export const articleSchema = z.strictObject({
+  status: z.enum(["published", "draft"]),
+  title: text,
+  summary: text,
+  date,
+  image,
+});
+
 export const uiSchema = z.strictObject({
-  nav: textGroup("main", "breadcrumb", "skip", "home", "work", "experience", "about", "contact"),
+  nav: textGroup(
+    "main",
+    "breadcrumb",
+    "onThisPage",
+    "skip",
+    "home",
+    "work",
+    "experience",
+    "articles",
+    "about",
+  ),
+  newTab: textGroup("hint"),
+  resume: textGroup("download"),
   hero: textGroup("seeWork", "contact"),
   work: z.strictObject({
     ...textGroup(
@@ -99,8 +122,10 @@ export const uiSchema = z.strictObject({
     ).shape,
     categories: textGroup("all", ...CATEGORIES),
   }),
-  experience: textGroup("heading", "education"),
+  experience: textGroup("heading"),
+  education: textGroup("heading"),
   skills: textGroup("heading"),
+  articles: textGroup("heading", "read", "all"),
   about: textGroup("heading", "openPhoto", "closePhoto", "previousPhoto", "nextPhoto"),
   footer: textGroup("email", "copyright"),
   notFound: textGroup("heading", "link"),

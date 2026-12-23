@@ -29,14 +29,17 @@ import {
   siPython,
   siRaspberrypi,
   siReact,
+  siShopee,
   siSpotify,
   siSqlite,
   siSvelte,
   siTailwindcss,
   siTanstack,
+  siTiktok,
   siTypescript,
   siVuedotjs,
   siX,
+  siYoutubeshorts,
 } from "simple-icons";
 
 export type Icon = { path: string; viewBox?: string; hasCutouts?: boolean };
@@ -106,6 +109,15 @@ const TECH: Record<string, Icon> = {
 };
 
 export const techIcon = (name: string): Icon | undefined => TECH[name];
+
+const PLATFORMS: Record<string, Icon> = {
+  TikTok: siTiktok,
+  Instagram: siInstagram,
+  Shopee: siShopee,
+  "YouTube Shorts": siYoutubeshorts,
+};
+
+export const platformIcon = (name: string): Icon | undefined => PLATFORMS[name];
 
 export const SOCIALS = ["LinkedIn", "GitHub", "X", "Instagram", "Facebook"] as const;
 

@@ -7,9 +7,9 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { CaseStudyBody } from "@/components/mdx/case-study-body";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { Button } from "@/components/ui/button";
 import { ProjectLinks } from "@/components/ui/project-links";
 import { TechList } from "@/components/ui/tech-list";
-import { TextLink } from "@/components/ui/text-link";
 import { getCaseStudies, getContent, type Project, type Ui } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -55,9 +55,9 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
               <Facts project={project} labels={ui.work} />
               <CaseStudyBody slug={project.slug} />
             </article>
-            <TextLink asChild className="mt-(--space-7)">
+            <Button asChild variant="secondary" className="mt-(--space-7)">
               <Link href="/#work">{ui.work.allWork}</Link>
-            </TextLink>
+            </Button>
           </main>
         </div>
       </div>

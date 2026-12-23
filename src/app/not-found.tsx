@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InlineSvg } from "@/components/artwork/inline-svg";
-import { TextLink } from "@/components/ui/text-link";
+import { Button } from "@/components/ui/button";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -14,10 +14,10 @@ export default function NotFound() {
     <main id="main" className="gutter grid min-h-svh content-center">
       <div className="content grid w-full justify-items-start gap-(--space-7)">
         <InlineSvg name="wordmark" className="h-6 w-auto" />
-        <div>
-          <h1 className="text-h2">{heading}</h1>
-          <TextLink href="/">{link}</TextLink>
-        </div>
+        <h1 className="text-h1">{heading}</h1>
+        <Button asChild>
+          <a href="/">{link}</a>
+        </Button>
       </div>
     </main>
   );

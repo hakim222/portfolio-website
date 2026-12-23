@@ -19,7 +19,7 @@ work:
   demo: Demo
   code: GitHub
   caseStudy: Case study
-  allWork: See all work
+  allWork: Back to all work
   role: Role
   dates: Dates
   team: Team
@@ -52,4 +52,4 @@ footer:
 
 notFound:
   heading: This page doesn't exist
-  link: Go to the home page
+  link: Back to home

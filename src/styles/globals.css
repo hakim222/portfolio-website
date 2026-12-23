@@ -50,9 +50,6 @@
     overflow-x: clip;
     color: var(--color-text-primary);
     font-size: var(--font-size-body);
-  }
-
-  body {
     font-family: var(--font-family);
     line-height: var(--font-leading-body);
     letter-spacing: var(--font-tracking-body);

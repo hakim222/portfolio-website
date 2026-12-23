@@ -2,13 +2,13 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { prefersReducedMotion } from "@/lib/motion";
 
 export function ScrollReveal() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname || prefersReducedMotion()) return;
+    const { matches: isMotionReduced } = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!pathname || isMotionReduced) return;
 
     const observer = new IntersectionObserver(
       (entries) => {

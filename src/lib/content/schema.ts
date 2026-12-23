@@ -59,7 +59,7 @@ const skill = z.union([text, z.strictObject({ name: text, flag: z.enum(["my", "g
 
 export const skillsSchema = z.array(z.strictObject({ title: text, items: z.array(skill).min(1) }));
 
-export const CATEGORIES = ["web", "hardware", "game"] as const;
+const CATEGORIES = ["web", "hardware", "game"] as const;
 
 export const projectSchema = z
   .strictObject({

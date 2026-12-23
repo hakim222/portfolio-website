@@ -4,7 +4,6 @@ import { imageVariants } from "@/lib/content/images";
 
 export type FigureProps = { src: string; alt: string; caption?: string };
 
-/** Shows an image from the project's own content folder, resized for the screen. */
 export async function Figure({ project, src, alt, caption }: FigureProps & { project: string }) {
   const { width, height } = await sharp(
     join(process.cwd(), "content/projects", project, src),
@@ -13,7 +12,6 @@ export async function Figure({ project, src, alt, caption }: FigureProps & { pro
 
   return (
     <figure className="my-(--space-6) max-w-[60rem]">
-      {/* biome-ignore lint/performance/noImgElement: a static export has no image server, so the sizes are made before the build */}
       <img
         src={variants.at(-1)?.url}
         srcSet={variants.map((variant) => `${variant.url} ${variant.width}w`).join(", ")}

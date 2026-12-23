@@ -1,47 +1,36 @@
 import { describe, expect, test } from "bun:test";
 import { getContent } from "@/lib/content";
-import { loadContent, parseContent } from "@/lib/content/load";
+import { parseContent } from "@/lib/content/load";
 import { experienceSchema } from "@/lib/content/schema";
-import { languages } from "@/lib/i18n";
-
-const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
 
 describe("content files", () => {
-  test.each([...languages])("loads everything in %s", (lang) => {
-    const content = getContent(lang);
-    expect(content.projects.length).toBeGreaterThan(0);
-    expect(content.projects.every(({ status }) => status === "published")).toBe(true);
+  test("load, without drafts", () => {
+    const { projects } = getContent();
+    expect(projects.length).toBeGreaterThan(0);
+    expect(projects.every(({ status }) => status === "published")).toBe(true);
   });
 
-  test("translations use the same placeholders", () => {
-    const check = (node: unknown) => {
-      if (!node || typeof node !== "object") return;
-      if ("en" in node && "ja" in node) {
-        expect(placeholders(String(node.ja))).toEqual(placeholders(String(node.en)));
-      } else Object.values(node).forEach(check);
-    };
-    check(loadContent().ui);
+  test("every project leads somewhere", () => {
+    for (const { links, hasCaseStudy } of getContent().projects) {
+      expect(Boolean(links.demo || links.code || hasCaseStudy)).toBe(true);
+    }
   });
 });
 
 describe("content errors", () => {
   const parse = (source: string) => parseContent(experienceSchema, source, "experience.yaml");
 
-  test("a missing translation names the file and field", () => {
-    expect(() => parse("- { company: A, role: { en: Engineer }, start: 2023-04 }")).toThrow(
-      /experience\.yaml[\s\S]*role\.ja/,
-    );
+  test("a missing text names the file and field", () => {
+    expect(() => parse("- { company: A, start: 2023-04 }")).toThrow(/experience\.yaml[\s\S]*role/);
   });
 
   test.each(["2023-13", "April 2023"])("rejects the date %s", (date) => {
-    expect(() => parse(`- { company: A, role: { en: B, ja: C }, start: ${date} }`)).toThrow(
-      /YYYY-MM/,
-    );
+    expect(() => parse(`- { company: A, role: B, start: ${date} }`)).toThrow(/YYYY-MM/);
   });
 
   test("rejects an end before the start", () => {
-    expect(() =>
-      parse("- { company: A, role: { en: B, ja: C }, start: 2023-04, end: 2022-01 }"),
-    ).toThrow(/before the start/);
+    expect(() => parse("- { company: A, role: B, start: 2023-04, end: 2022-01 }")).toThrow(
+      /before the start/,
+    );
   });
 });

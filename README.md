@@ -1,6 +1,6 @@
 # Hakim 'Azizan portfolio
 
-A static portfolio in English and Japanese. Next.js, TypeScript, Tailwind CSS and shadcn/ui, built with Bun and hosted on Cloudflare Workers.
+A static portfolio. Next.js, TypeScript, Tailwind CSS and shadcn/ui, built with Bun and hosted on Cloudflare Workers.
 
 ## Change the content
 
@@ -12,16 +12,16 @@ Everything you read on the site is in `content/`. Edit a file, check it with `bu
 | Jobs                                   | `content/experience.yaml`  |
 | Education                              | `content/education.yaml`   |
 | Skills                                 | `content/skills.yaml`      |
-| Buttons, labels and demo text          | `content/ui.yaml`          |
+| Buttons and labels                     | `content/ui.yaml`          |
 | Projects                               | `content/projects/<name>/` |
 
-Text needs both `en` and `ja`. A missing translation, a wrong date or an unknown field stops the build and names the file.
+A missing text, an impossible date or an unknown field stops the build and names the file.
 
 ### Add a project
 
-1. Copy a folder in `content/projects/`. The folder name becomes the address: `/en/work/<name>`.
-2. Edit `project.yaml`. Use `order` to place it, and `status: draft` to hide it from the live site.
-3. For a case study page, write `en.mdx` and `ja.mdx`. Without them, the project appears on the home page only.
+1. Copy a folder in `content/projects/`. The folder name becomes the address: `/work/<name>`.
+2. Edit `project.yaml`. Use `order` to place it, `links` for its demo and GitHub addresses, and `status: draft` to hide it from the live site.
+3. For a case study page, write `case-study.mdx`. Without it, the project appears on the home page only.
 4. Put images in the same folder and show them with `<Figure src="name.png" alt="..." caption="..." />`. They are resized for you.
 
 A draft is hidden on the site, but anyone can read it if this repository is public.
@@ -30,7 +30,7 @@ A draft is hidden on the site, but anyone can read it if this repository is publ
 
 | Command              | What it does                                                  |
 | -------------------- | ------------------------------------------------------------- |
-| `bun run dev`        | Starts the site at http://localhost:3000/en, with drafts      |
+| `bun run dev`        | Starts the site at http://localhost:3000, with drafts         |
 | `bun run check`      | Lint, types and tests                                         |
 | `bun run format`     | Fixes formatting                                              |
 | `bun run build`      | Writes the static site to `out/`                              |
@@ -45,13 +45,12 @@ src/app/            pages and metadata
 src/components/
   sections/         the parts of the home page
   layout/           header, footer and shared layout
-  demos/            the working project demos
   details/          pulling the mark out of the name
   artwork/  mdx/    brand SVGs, case study styles
   ui/               shadcn/ui components
-src/lib/            content loading, languages, SEO
+src/lib/            content loading, dates, SEO
 src/styles/         global CSS and brand tokens
-scripts/            brand sync, fonts and images
+scripts/            brand sync and images
 tests/              bun test
 ```
 
@@ -64,6 +63,8 @@ In the Cloudflare dashboard, create a Worker from this GitHub repository, then s
 - **Worker name:** `portfolio-website`, the same as in `wrangler.jsonc`
 - **Build command:** `bun run build`
 - **Deploy command:** `bunx wrangler deploy`
+
+`public/_redirects` sends the old `/en` and `/ja` addresses to the current pages.
 
 Every push to `main` then updates the site. If the address changes, update `url` in `content/site.yaml`.
 

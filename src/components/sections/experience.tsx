@@ -2,21 +2,23 @@ import type { ReactNode } from "react";
 import { DateRange } from "@/components/layout/date-range";
 import { Section } from "@/components/layout/section";
 import type { Content, Ui } from "@/lib/content";
-import { fill, type Lang } from "@/lib/i18n";
+import { fill } from "@/lib/text";
 
-type ExperienceProps = Pick<Content, "experience" | "education" | "skills" | "ui"> & {
-  lang: Lang;
-};
+type ExperienceProps = Pick<Content, "experience" | "education" | "skills" | "ui">;
 
-export function Experience({ experience, education, skills, ui, lang }: ExperienceProps) {
+export function Experience({ experience, education, skills, ui }: ExperienceProps) {
   return (
-    <Section id="experience" heading={ui.experience.heading} className="pt-0 md:pt-0">
+    <Section
+      id="experience"
+      heading={ui.experience.heading}
+      className="scroll-mt-(--space-6) pt-0 md:pt-0"
+    >
       <ol className="grid gap-(--space-7)">
         {experience.map(({ company, role, summary, timeSaved, ...dates }) => (
           <HistoryItem
             key={`${company}-${dates.start}`}
-            dates={<DateRange {...dates} lang={lang} />}
-            title={lang === "ja" ? `${role}、${company}` : `${role}, ${company}`}
+            dates={<DateRange {...dates} />}
+            title={`${role}, ${company}`}
             summary={summary}
           >
             {timeSaved && <TimeSaved percent={timeSaved} labels={ui.experience} />}
@@ -29,7 +31,8 @@ export function Experience({ experience, education, skills, ui, lang }: Experien
         {education.map(({ school, course, summary, ...dates }) => (
           <HistoryItem
             key={school}
-            dates={<DateRange {...dates} lang={lang} />}
+            heading="h4"
+            dates={<DateRange {...dates} />}
             title={school}
             subtitle={course}
             summary={summary}
@@ -53,6 +56,7 @@ export function Experience({ experience, education, skills, ui, lang }: Experien
 }
 
 type HistoryItemProps = {
+  heading?: "h3" | "h4";
   dates: ReactNode;
   title: string;
   subtitle?: string;
@@ -60,7 +64,14 @@ type HistoryItemProps = {
   children?: ReactNode;
 };
 
-function HistoryItem({ dates, title, subtitle, summary, children }: HistoryItemProps) {
+function HistoryItem({
+  heading: Heading = "h3",
+  dates,
+  title,
+  subtitle,
+  summary,
+  children,
+}: HistoryItemProps) {
   return (
     <li
       data-columns
@@ -68,7 +79,9 @@ function HistoryItem({ dates, title, subtitle, summary, children }: HistoryItemP
     >
       <p className="text-text-secondary">{dates}</p>
       <div className="grid content-start gap-(--space-2)">
-        <h4 className="font-semibold text-h3 leading-(--font-leading-heading)">{title}</h4>
+        <Heading className="font-semibold text-h3 leading-(--font-leading-heading)">
+          {title}
+        </Heading>
         {subtitle && <p>{subtitle}</p>}
         {summary && <p className="max-w-(--size-measure)">{summary}</p>}
       </div>
@@ -77,7 +90,6 @@ function HistoryItem({ dates, title, subtitle, summary, children }: HistoryItemP
   );
 }
 
-/** Before and after, drawn to scale. The summary says the same in words. */
 function TimeSaved({ percent, labels }: { percent: number; labels: Ui["experience"] }) {
   return (
     <div

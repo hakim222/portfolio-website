@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { InlineSvg } from "@/components/artwork/inline-svg";
 import { SceneMotion } from "@/components/artwork/scene-motion";
 import { NameMark } from "@/components/details/name-mark";
@@ -6,13 +5,10 @@ import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
 import type { Content } from "@/lib/content";
 
-type HeroProps = Pick<Content, "site" | "ui"> & { header: ReactNode };
-
-export function Hero({ site, ui, header }: HeroProps) {
+export function Hero({ site, ui }: Pick<Content, "site" | "ui">) {
   return (
-    <div className="gutter relative isolate overflow-clip md:min-h-[clamp(46rem,100svh,62rem)]">
+    <div className="gutter relative isolate overflow-clip md:min-h-[calc(clamp(46rem,100svh,62rem)-var(--size-header))]">
       <div className="content">
-        {header}
         <div className="grid justify-items-start gap-(--space-5) pt-(--space-6) md:pt-[clamp(2rem,9svh,6rem)]">
           <h1 className="name" aria-label={site.name}>
             <NameArtwork markLabel={ui.details.pull} />
@@ -39,7 +35,6 @@ export function Hero({ site, ui, header }: HeroProps) {
   );
 }
 
-/** The wordmark's letters, split so the mark between them can be pulled out. */
 function NameArtwork({ markLabel }: { markLabel: string }) {
   return (
     <>

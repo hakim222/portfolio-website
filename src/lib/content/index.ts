@@ -1,27 +1,20 @@
-import { type Lang, type Localized, localize } from "@/lib/i18n";
 import { loadContent } from "./load";
 
 export { readCaseStudy } from "./load";
 
-type LoadedContent = ReturnType<typeof loadContent>;
-
-export type Content = Localized<LoadedContent>;
+export type Content = ReturnType<typeof loadContent>;
 export type Ui = Content["ui"];
 export type Project = Content["projects"][number];
 
-/** All content in one language. Drafts are included only while developing. */
-export function getContent(lang: Lang): Content {
+export function getContent(): Content {
   const content = loadContent();
   const showDrafts = process.env.NODE_ENV === "development";
-  return localize(
-    {
-      ...content,
-      projects: content.projects.filter(({ status }) => showDrafts || status === "published"),
-    },
-    lang,
-  );
+  return {
+    ...content,
+    projects: content.projects.filter(({ status }) => showDrafts || status === "published"),
+  };
 }
 
-export function getCaseStudies(lang: Lang): Project[] {
-  return getContent(lang).projects.filter((project) => project.hasCaseStudy);
+export function getCaseStudies(): Project[] {
+  return getContent().projects.filter((project) => project.hasCaseStudy);
 }

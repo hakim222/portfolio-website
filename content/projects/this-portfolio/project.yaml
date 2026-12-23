@@ -1,13 +1,11 @@
 status: published
 order: 2
-name: { en: This portfolio, ja: このポートフォリオ }
-nameInText: { en: this portfolio, ja: このポートフォリオ }
-summary:
-  en: Two languages, one set of facts. A missing translation or a wrong date stops the build, and every text colour is tested for contrast.
-  ja: 2つの言語を、1つの情報源から。翻訳の抜けや日付の誤りがあるとビルドが止まり、文字の色はすべてコントラストを検証しています。
-headline: { en: A site that checks its own details, ja: 細部を自分で確かめるサイト }
-role: { en: Design and development, ja: デザイン・開発 }
-team: { en: "Just me, with AI coding agents", ja: 個人開発（AIコーディングエージェントを活用） }
+name: This portfolio
+headline: A site that checks its own details
+summary: Every job, project and label lives in a plain text file. An impossible date or a missing field stops the build before it can go live.
+role: Design and development
+team: Just me, with AI coding agents
 start: 2026-12
 tools: [Next.js, TypeScript, Tailwind CSS, shadcn/ui, Bun, Cloudflare Workers]
-demo: contrast
+links:
+  code: https://github.com/hakim222/portfolio-website

@@ -2,7 +2,6 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { type Lang, languages } from "@/lib/i18n";
 import {
   educationSchema,
   experienceSchema,
@@ -15,7 +14,6 @@ import {
 const CONTENT = join(process.cwd(), "content");
 const PROJECTS = join(CONTENT, "projects");
 
-/** Checks raw YAML and names the file in the error, so mistakes are easy to find. */
 export function parseContent<Schema extends z.ZodType>(
   schema: Schema,
   source: string,
@@ -32,17 +30,7 @@ function readYaml<Schema extends z.ZodType>(schema: Schema, file: string) {
   return parseContent(schema, readFileSync(join(CONTENT, file), "utf8"), file);
 }
 
-function caseStudyPath(slug: string, lang: Lang) {
-  return join(PROJECTS, slug, `${lang}.mdx`);
-}
-
-function hasCaseStudy(slug: string) {
-  const written = languages.filter((lang) => existsSync(caseStudyPath(slug, lang)));
-  if (written.length === 1) {
-    throw new Error(`content/projects/${slug} has only ${written[0]}.mdx. Add the other language.`);
-  }
-  return written.length === languages.length;
-}
+const caseStudyPath = (slug: string) => join(PROJECTS, slug, "case-study.mdx");
 
 function loadProjects() {
   return readdirSync(PROJECTS, { withFileTypes: true })
@@ -50,7 +38,7 @@ function loadProjects() {
     .map(({ name: slug }) => ({
       ...readYaml(projectSchema, `projects/${slug}/project.yaml`),
       slug,
-      hasCaseStudy: hasCaseStudy(slug),
+      hasCaseStudy: existsSync(caseStudyPath(slug)),
     }))
     .sort((a, b) => a.order - b.order);
 }
@@ -66,6 +54,6 @@ export function loadContent() {
   };
 }
 
-export function readCaseStudy(slug: string, lang: Lang) {
-  return readFileSync(caseStudyPath(slug, lang), "utf8");
+export function readCaseStudy(slug: string) {
+  return readFileSync(caseStudyPath(slug), "utf8");
 }

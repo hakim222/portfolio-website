@@ -4,7 +4,6 @@ import type * as React from "react";
 
 type TextLinkProps = React.ComponentProps<"a"> & { asChild?: boolean };
 
-/** An underlined link with a full-size touch target. */
 export function TextLink({ className, asChild = false, ...props }: TextLinkProps) {
   const Comp = asChild ? Slot.Root : "a";
   return (

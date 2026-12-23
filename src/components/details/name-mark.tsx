@@ -7,7 +7,6 @@ import { useDetails } from "./details-provider";
 const DRAG_THRESHOLD = 5;
 const PULL_DISTANCE = 40;
 
-/** The apostrophe in the name. Drag it out, or press it. */
 export function NameMark({ label }: { label: string }) {
   const { isPulled, pull } = useDetails();
   const mark = useRef<HTMLButtonElement>(null);

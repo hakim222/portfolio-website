@@ -1,0 +1,19 @@
+This site is plain static files. If I write an impossible date or leave out a field, it doesn't go live.
+
+## Context
+
+My old portfolio ran on a CMS. For a few jobs and projects, that was more to look after than the content needed.
+
+## Decisions
+
+### Content lives beside the code
+
+Every job, project and label is a text file in the repository. Dates are written once and formatted by the site.
+
+### Mistakes stop the build
+
+Each file is checked before any page is made. A missing text, an impossible date or an unknown field gives an error that names the file and the line of data to fix.
+
+### One source for the brand
+
+Colours, type and spacing come from design tokens in a separate brand kit. The kit generates the CSS and tests the contrast, and this site only reads the result.

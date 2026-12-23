@@ -8,45 +8,48 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { CaseStudyBody } from "@/components/mdx/case-study-body";
 import { TextLink } from "@/components/ui/text-link";
 import { getCaseStudies, getContent, type Project, type Ui } from "@/lib/content";
-import { defaultLang, fill, type Lang } from "@/lib/i18n";
-import { pageMetadata, pagePath } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 
-type CaseStudyProps = { params: Promise<{ lang: Lang; slug: string }> };
+type CaseStudyProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getCaseStudies(defaultLang).map(({ slug }) => ({ slug }));
+  return getCaseStudies().map(({ slug }) => ({ slug }));
 }
 
 async function findProject(params: CaseStudyProps["params"]) {
-  const { lang, slug } = await params;
-  const project = getCaseStudies(lang).find((candidate) => candidate.slug === slug);
+  const { slug } = await params;
+  const project = getCaseStudies().find((candidate) => candidate.slug === slug);
   if (!project) notFound();
-  return { lang, project, path: `/work/${slug}` };
+  return project;
 }
 
 export async function generateMetadata({ params }: CaseStudyProps): Promise<Metadata> {
-  const { lang, project, path } = await findProject(params);
-  return pageMetadata({ lang, path, title: project.name, description: project.summary });
+  const project = await findProject(params);
+  return pageMetadata({
+    path: `/work/${project.slug}`,
+    title: project.name,
+    description: project.summary,
+  });
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyProps) {
-  const { lang, project, path } = await findProject(params);
-  const { site, ui } = getContent(lang);
+  const project = await findProject(params);
+  const { site, ui } = getContent();
 
   return (
     <>
+      <SiteHeader labels={ui.nav} current="work" />
       <div className="gutter">
         <div className="content">
-          <SiteHeader lang={lang} labels={ui.nav} path={path} current="work" />
           <main id="main" className="pt-(--space-7) pb-(--space-8)">
             <article>
               <p className="text-text-secondary">{project.name}</p>
-              <h1 className="mb-(--space-6) text-h1">{project.headline}</h1>
-              <Facts project={project} labels={ui.work} lang={lang} />
-              <CaseStudyBody slug={project.slug} lang={lang} />
+              <h1 className="mb-(--space-6) text-h1">{project.headline ?? project.name}</h1>
+              <Facts project={project} labels={ui.work} />
+              <CaseStudyBody slug={project.slug} />
             </article>
             <TextLink asChild className="mt-(--space-7)">
-              <Link href={`${pagePath(lang)}#work`}>{ui.work.allWork}</Link>
+              <Link href="/#work">{ui.work.allWork}</Link>
             </TextLink>
           </main>
         </div>
@@ -56,23 +59,23 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
   );
 }
 
-type FactsProps = { project: Project; labels: Ui["work"]; lang: Lang };
+type FactsProps = { project: Project; labels: Ui["work"] };
 
-function Facts({ project, labels, lang }: FactsProps) {
-  const { name, role, team, tools, links, start, end } = project;
+function Facts({ project, labels }: FactsProps) {
+  const { role, team, tools, links, start, end } = project;
   return (
     <dl className="mb-(--space-7) grid gap-(--space-5) bg-surface-raised p-(--space-5) md:grid-cols-2 lg:grid-cols-4">
       <Fact term={labels.role}>{role}</Fact>
       <Fact term={labels.dates}>
-        <DateRange start={start} end={end} lang={lang} />
+        <DateRange start={start} end={end} />
       </Fact>
-      <Fact term={labels.team}>{team}</Fact>
+      {team && <Fact term={labels.team}>{team}</Fact>}
       <Fact term={labels.tools}>{tools.join(", ")}</Fact>
-      {(links.code || links.live) && (
+      {(links.demo || links.code) && (
         <Fact term={labels.links}>
           <span className="flex flex-wrap gap-x-(--space-5)">
-            {links.code && <TextLink href={links.code}>{fill(labels.code, { name })}</TextLink>}
-            {links.live && <TextLink href={links.live}>{fill(labels.live, { name })}</TextLink>}
+            {links.demo && <TextLink href={links.demo}>{labels.demo}</TextLink>}
+            {links.code && <TextLink href={links.code}>{labels.code}</TextLink>}
           </span>
         </Fact>
       )}

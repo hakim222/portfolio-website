@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 
 type SectionProps = { id: string; heading: string; className?: string; children: ReactNode };
 
-/** A full-width band with a heading that names it. */
 export function Section({ id, heading, className, children }: SectionProps) {
   const headingId = `${id}-heading`;
   return (

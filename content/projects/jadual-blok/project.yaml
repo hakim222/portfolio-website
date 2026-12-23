@@ -1,21 +1,18 @@
 # `status: draft` hides a project from the live site but shows it in `bun run dev`.
-# The case study page exists when en.mdx and ja.mdx are both in this folder.
+# The case study page exists when case-study.mdx is in this folder.
 status: published
 order: 1
 name: Jadual Blok
-summary:
-  en: A school used to edit its timetable by hand in a spreadsheet the day before. This app shares the classes out fairly and keeps every open device in sync.
-  ja: ある学校では、時間割を前日に表計算ソフトで手作業で編集していました。このアプリは担当を公平に割り振り、変更を開いているすべての端末に反映します。
+headline: From an hour to five minutes
+summary: A school used to edit its timetable by hand in a spreadsheet the day before. This app shares the classes out fairly and keeps every open device in sync.
 change:
-  before: { en: "Before, an hour", ja: 以前は、1時間 }
-  after: { en: "Now, five minutes", ja: 今は、5分 }
-headline: { en: From an hour to five minutes, ja: 1時間の作業を、5分に }
-role: { en: Design and development, ja: 設計・開発 }
-team: { en: "Just me, with AI coding agents", ja: 個人開発（AIコーディングエージェントを活用） }
+  before: Before, an hour
+  after: Now, five minutes
+role: Design and development
+team: Just me, with AI coding agents
 start: 2026-10
 end: 2026-12
 tools: [Svelte 5, TypeScript, Cloudflare Workers, D1, Durable Objects]
-demo: timetable
 links:
+  demo: https://jadualblok-test.hazizan22.workers.dev/
   code: https://github.com/hakim222/jadualBlok
-  live: https://jadualblok-test.hazizan22.workers.dev/

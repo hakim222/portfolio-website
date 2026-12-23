@@ -13,7 +13,6 @@ import {
 import { prefersReducedMotion } from "@/lib/motion";
 import { useStrippedMarks } from "./use-stripped-marks";
 
-/** The details a page loses when its mark is pulled out, in order. */
 export const DETAILS = ["marks", "type", "space", "contrast", "measure", "shape"] as const;
 export type Detail = (typeof DETAILS)[number];
 
@@ -37,7 +36,6 @@ export function useDetails() {
 
 type DetailsProviderProps = {
   children: ReactNode;
-  /** Stays outside the broken area, so it is always readable. */
   repairBar: ReactNode;
 };
 

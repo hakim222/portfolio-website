@@ -5,6 +5,3 @@
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
-
-/generated/fonts/files/*
-  Cache-Control: public, max-age=2592000

@@ -1,0 +1,10 @@
+status: published
+order: 3
+name: Smart Mirror
+summary: A mirror that estimates heart rate through an ordinary camera, with no contact.
+role: Undergraduate research, Tokai University
+start: 2021
+end: 2021
+tools: [Python, OpenCV, Raspberry Pi]
+links:
+  code: https://github.com/hakim222/Smart-Mirror

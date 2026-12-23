@@ -21,6 +21,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Read `README.md` first. All words and facts live in `content/`, never in components.
 - The design rules are in `../personal-brand-kit/DESIGN.md`. That kit is private: don't copy its `brand/` notes here.
 - Style with the brand tokens. Colours, type sizes and radii have Tailwind names in `src/styles/globals.css`; spacing uses `p-(--space-5)`.
+- Write no comments, except in YAML files. Lint exceptions go in `biome.json`.
 - Never invent projects, dates or results, and never name a client.
 - The site is a static export: no server actions, cookies, redirects in Next.js or default image optimisation.
 - Run `bun run check` and `bun run build` before finishing.

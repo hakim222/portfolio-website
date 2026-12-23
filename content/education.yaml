@@ -1,21 +1,12 @@
 # Newest first. Dates are YYYY or YYYY-MM.
 
-- school: { en: "Tokai University, Japan", ja: 東海大学（日本） }
-  course:
-    en: Bachelor of Engineering, Applied Computer Engineering
-    ja: 工学士（応用コンピュータ工学）
+- school: Tokai University, Japan
+  course: Bachelor of Engineering, Applied Computer Engineering
   start: 2019
   end: 2021
-  summary:
-    en: "Undergraduate research: a smart mirror that measures heart rate and body temperature through a camera."
-    ja: 卒業研究では、カメラで心拍数と体温を測るスマートミラーを製作しました。
 
-- school: { en: "UniKL, Malaysia", ja: クアラルンプール大学（マレーシア） }
-  course:
-    en: Diploma in Electrical and Electronics Engineering
-    ja: 電気電子工学ディプロマ
+- school: UniKL, Malaysia
+  course: Diploma in Electrical and Electronics Engineering
   start: 2016
   end: 2019
-  summary:
-    en: Studied on a scholarship through the Malaysia-Japan Higher Education Programme.
-    ja: マレーシア日本高等教育プログラム（MJHEP）の奨学生として学びました。
+  summary: Studied on a scholarship through the Malaysia-Japan Higher Education Programme.

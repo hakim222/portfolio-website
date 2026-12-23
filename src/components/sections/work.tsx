@@ -1,83 +1,60 @@
 import { cn } from "cn";
 import Link from "next/link";
-import { ProjectDemo } from "@/components/demos/project-demo";
 import { Section } from "@/components/layout/section";
 import { TextLink } from "@/components/ui/text-link";
 import type { Content, Project, Ui } from "@/lib/content";
-import { fill, type Lang } from "@/lib/i18n";
-import { pagePath } from "@/lib/seo";
 
-type WorkProps = Pick<Content, "projects" | "ui"> & { lang: Lang };
-
-export function Work({ projects, ui, lang }: WorkProps) {
+export function Work({ projects, ui }: Pick<Content, "projects" | "ui">) {
   return (
     <Section id="work" heading={ui.work.heading}>
-      <div className="grid gap-(--space-7)">
-        {projects.map((project, index) => (
-          <ProjectEntry
-            key={project.slug}
-            project={project}
-            ui={ui}
-            lang={lang}
-            isFlipped={index % 2 === 1}
-          />
+      <div className="grid gap-(--space-5)">
+        {projects.map((project) => (
+          <ProjectEntry key={project.slug} project={project} labels={ui.work} />
         ))}
       </div>
     </Section>
   );
 }
 
-type ProjectEntryProps = { project: Project; ui: Ui; lang: Lang; isFlipped: boolean };
-
-function ProjectEntry({ project, ui, lang, isFlipped }: ProjectEntryProps) {
-  const { slug, name, summary, change, role, tools, demo, links } = project;
-  const padding = "px-(--space-4) py-(--space-5) md:p-(--space-7)";
+function ProjectEntry({ project, labels }: { project: Project; labels: Ui["work"] }) {
+  const { slug, name, summary, change, role, tools, links, hasCaseStudy } = project;
+  const destinations = [
+    { label: labels.demo, href: links.demo },
+    { label: labels.code, href: links.code },
+    { label: labels.caseStudy, href: hasCaseStudy ? `/work/${slug}` : undefined },
+  ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
   return (
     <article
       data-columns
-      className={cn(
-        "grid grid-cols-1 overflow-clip rounded-tr-media bg-surface-raised",
-        demo && (isFlipped ? "lg:grid-cols-[7fr_5fr]" : "lg:grid-cols-[5fr_7fr]"),
-      )}
+      className="grid grid-cols-1 gap-x-(--space-8) gap-y-(--space-5) rounded-tr-media bg-surface-raised px-(--space-4) py-(--space-5) md:p-(--space-6) lg:grid-cols-[7fr_5fr]"
     >
-      <div
-        className={cn("grid min-w-0 content-start justify-items-start gap-(--space-4)", padding)}
-      >
+      <div className="grid min-w-0 content-start gap-(--space-3)">
         <h3 className="text-h2">{name}</h3>
-        <p>{summary}</p>
+        <p className="max-w-(--size-measure)">{summary}</p>
+        <div className="flex flex-wrap gap-x-(--space-5)">
+          {destinations.map(({ label, href }) => (
+            <TextLink key={href} asChild>
+              <Link href={href}>
+                {label}
+                <span className="sr-only">, {name}</span>
+              </Link>
+            </TextLink>
+          ))}
+        </div>
+      </div>
+      <div className="grid min-w-0 content-start gap-(--space-4)">
         {change && <ChangeBars {...change} />}
         <p className="text-text-secondary">
           {role}
           <br />
           {tools.join(", ")}
         </p>
-        {project.hasCaseStudy ? (
-          <TextLink asChild>
-            <Link href={pagePath(lang, `/work/${slug}`)}>
-              {fill(ui.work.readMore, { name: project.nameInText ?? name })}
-            </Link>
-          </TextLink>
-        ) : (
-          links.code && <TextLink href={links.code}>{fill(ui.work.code, { name })}</TextLink>
-        )}
       </div>
-      {demo && (
-        <div
-          className={cn(
-            "grid min-w-0 content-center bg-surface-overlay",
-            padding,
-            isFlipped && "lg:-order-1",
-          )}
-        >
-          <ProjectDemo demo={demo} ui={ui} />
-        </div>
-      )}
     </article>
   );
 }
 
-/** An hour and five minutes, drawn to scale. */
 function ChangeBars({ before, after }: NonNullable<Project["change"]>) {
   const bar = "flex min-h-10 items-center px-(--space-3) whitespace-nowrap";
   return (

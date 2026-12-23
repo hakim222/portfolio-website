@@ -4,7 +4,6 @@ import type { Content } from "@/lib/content";
 
 type SiteFooterProps = { site: Content["site"]; heading: string };
 
-/** The page's one band of strong blue, with a row of pines along its top edge. */
 export function SiteFooter({ site, heading }: SiteFooterProps) {
   const links = [{ label: site.email, url: `mailto:${site.email}` }, ...site.links];
 

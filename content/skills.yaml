@@ -1,18 +1,10 @@
 # Four short lists, shown in this order.
 
-- title: { en: At work, ja: 仕事で使う技術 }
-  items:
-    en: JavaScript, HTML, CSS, Kuroco CMS, Smarty, API design
-    ja: JavaScript、HTML、CSS、Kuroco CMS、Smarty、API設計
-- title: { en: In my own projects, ja: 個人開発 }
-  items:
-    en: Svelte, React, Next.js, TypeScript, Cloudflare Workers, AI coding agents
-    ja: Svelte、React、Next.js、TypeScript、Cloudflare Workers、AIコーディングエージェント
-- title: { en: Also used, ja: 使用経験 }
-  items:
-    en: Vue, .NET, Python, PostgreSQL
-    ja: Vue、.NET、Python、PostgreSQL
-- title: { en: Languages, ja: 言語 }
-  items:
-    en: Malay (native), English, Japanese (JLPT N3)
-    ja: マレー語（母語）、英語、日本語（日本語能力試験N3）
+- title: Front end
+  items: TypeScript, JavaScript, HTML, CSS, Vue, Nuxt, React, Next.js, Astro, TanStack, Svelte, Tailwind CSS
+- title: Back end
+  items: .NET, C#, Node.js, PHP, Smarty, Python, REST APIs, Kuroco CMS, PostgreSQL, Oracle DB, MySQL, MongoDB
+- title: Tools
+  items: Git, GitHub Actions, Cloudflare, Figma, Lighthouse, Claude Code, Cursor, Grok Build, OpenCode
+- title: Languages
+  items: Malay (native), English (TOEIC 890), Japanese (JLPT N3)

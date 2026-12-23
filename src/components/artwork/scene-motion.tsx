@@ -28,7 +28,6 @@ function ride(scene: HTMLElement) {
   return () => cancelAnimationFrame(frame);
 }
 
-/** Sends the rider down once, and again after a repair. Hills follow the scroll slightly. */
 export function SceneMotion({ children }: { children: ReactNode }) {
   const scene = useRef<HTMLDivElement>(null);
   const { isPulled } = useDetails();

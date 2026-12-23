@@ -5,10 +5,6 @@
 @import "@fontsource/ibm-plex-sans/600.css";
 @import "../components/details/details.css";
 
-/*
- * Tailwind names for the brand tokens. `reference` keeps Tailwind from
- * redefining the variables, so tokens.css stays the only source of values.
- */
 @theme reference inline {
   --breakpoint-*: initial;
   --breakpoint-md: 47.5rem;
@@ -30,7 +26,6 @@
   --color-line-quiet: var(--color-line-quiet);
   --color-line-control: var(--color-line-control);
   --color-feedback-success: var(--color-feedback-success);
-  --color-feedback-error: var(--color-feedback-error);
   --color-picture-glow: var(--color-picture-glow);
   --color-picture-dusk: var(--color-picture-dusk);
 
@@ -46,7 +41,12 @@
 }
 
 @layer base {
+  :root {
+    --size-header: 4.75rem;
+  }
+
   html {
+    scroll-padding-top: var(--size-header);
     background: var(--color-surface-ground);
     scroll-behavior: smooth;
   }
@@ -57,8 +57,7 @@
     font-size: var(--font-size-body);
   }
 
-  body,
-  [lang] {
+  body {
     font-family: var(--font-family);
     line-height: var(--font-leading-body);
     letter-spacing: var(--font-tracking-body);
@@ -77,11 +76,6 @@
     text-wrap: pretty;
   }
 
-  :is(h1, h2, h3):lang(ja) {
-    word-break: auto-phrase;
-    line-break: strict;
-  }
-
   a,
   button {
     text-underline-offset: 6px;
@@ -97,12 +91,10 @@
   }
 }
 
-/* The side gutter, shared by every full-width band. */
 @utility gutter {
   padding-inline: max(5vw, 16px);
 }
 
-/* Content width inside a band. */
 @utility content {
   max-width: var(--size-content);
   margin-inline: auto;
@@ -116,9 +108,7 @@
   *,
   *::before,
   *::after {
-    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must always win */
     animation: none !important;
-    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must always win */
     transition: none !important;
   }
 }

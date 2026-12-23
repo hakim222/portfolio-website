@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import type { Ui } from "@/lib/content";
-import { fill } from "@/lib/i18n";
+import { fill } from "@/lib/text";
 import { DETAILS, type Detail, useDetails } from "./details-provider";
 
 export function RepairBar({ labels }: { labels: Ui["details"] }) {
@@ -13,7 +13,6 @@ export function RepairBar({ labels }: { labels: Ui["details"] }) {
 
   useEffect(() => {
     restoreButton.current?.focus({ preventScroll: true });
-    // Leaves room under the page, so the bar never covers its end.
     document.body.classList.add("is-repairing");
     return () => document.body.classList.remove("is-repairing");
   }, []);

@@ -1,14 +1,12 @@
 import { evaluate } from "@mdx-js/mdx";
 import * as runtime from "react/jsx-runtime";
 import { readCaseStudy } from "@/lib/content";
-import type { Lang } from "@/lib/i18n";
 import { Figure, type FigureProps } from "./figure";
 
 const measure = "max-w-(--size-measure)";
 
-/** Renders a case study's MDX file. Markdown elements get the brand's styles here. */
-export async function CaseStudyBody({ slug, lang }: { slug: string; lang: Lang }) {
-  const { default: Body } = await evaluate(readCaseStudy(slug, lang), runtime);
+export async function CaseStudyBody({ slug }: { slug: string }) {
+  const { default: Body } = await evaluate(readCaseStudy(slug), runtime);
 
   return (
     <Body
@@ -24,7 +22,6 @@ export async function CaseStudyBody({ slug, lang }: { slug: string; lang: Lang }
           <ul className={`${measure} my-(--space-4) list-disc pl-(--space-5)`} {...props} />
         ),
         a: (props) => <a className="text-accent-link underline" {...props} />,
-        // biome-ignore lint/correctness/noComponentHookFactories: rendered once, during the build
         Figure: (props: FigureProps) => <Figure project={slug} {...props} />,
       }}
     />

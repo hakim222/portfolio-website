@@ -1,14 +1,13 @@
-import { formatDate, presentLabel, rangeSeparator } from "@/lib/dates";
-import type { Lang } from "@/lib/i18n";
+import { formatDate } from "@/lib/dates";
 
-type DateRangeProps = { start: string; end?: string; lang: Lang };
+type DateRangeProps = { start: string; end?: string };
 
-export function DateRange({ start, end, lang }: DateRangeProps) {
+export function DateRange({ start, end }: DateRangeProps) {
+  if (start === end) return <time dateTime={start}>{formatDate(start)}</time>;
   return (
     <>
-      <time dateTime={start}>{formatDate(start, lang)}</time>
-      {rangeSeparator[lang]}
-      {end ? <time dateTime={end}>{formatDate(end, lang)}</time> : presentLabel[lang]}
+      <time dateTime={start}>{formatDate(start)}</time> to{" "}
+      {end ? <time dateTime={end}>{formatDate(end)}</time> : "present"}
     </>
   );
 }

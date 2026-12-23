@@ -4,7 +4,6 @@ import { type ReactNode, useEffect, useRef } from "react";
 
 const TAP_MS = 160;
 
-/** Presses the drawn keys when the visitor types or taps. */
 export function KeyboardMotion({ children }: { children: ReactNode }) {
   const keyboard = useRef<HTMLDivElement>(null);
 

@@ -61,7 +61,7 @@ Files copied by `brand:sync` are never edited here. Change them in the brand kit
 
 In the Cloudflare dashboard, create a Worker from this GitHub repository, then set:
 
-- **Worker name:** `hakim-azizan`, the same as in `wrangler.jsonc`
+- **Worker name:** `portfolio-website`, the same as in `wrangler.jsonc`
 - **Build command:** `bun run build`
 - **Deploy command:** `bunx wrangler deploy`
 

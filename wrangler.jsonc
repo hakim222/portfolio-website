@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hakim-azizan",
+  "name": "portfolio-website",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",

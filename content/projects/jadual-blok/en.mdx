@@ -1,0 +1,39 @@
+Making the next day's timetable used to take an hour. Now it takes five minutes, and every open device shows the same version.
+
+## Context
+
+Staff at a school edited the timetable by hand in Excel or Google Sheets the day before. Only some teachers and classes are available each day, and the result still has to be fair.
+
+<Figure
+  src="overview.png"
+  alt="Jadual Blok with 25 teachers ticked as available and a filled timetable for seven classes"
+  caption="Tick who is in today, press one button, then adjust by hand. All names are sample data."
+/>
+
+## Decisions
+
+### Fair first, merged only when needed
+
+Each teacher takes at most one class before recess and one after. Two slots merge into one longer block only when there are too few teachers to fill them separately. The app gives each block to the teacher with the fewest minutes so far, then evens out what is left.
+
+### Suggest, then let people decide
+
+A generated timetable is a starting point. Staff can change a teacher, swap two, combine classes or block out an assembly. Changing who is available never rebuilds the day by itself, because that would throw away work done by hand.
+
+<Figure
+  src="cell-picker.png"
+  alt="A menu open on one timetable cell, listing teachers who can take that class"
+  caption="Any cell can be changed. The app moves or swaps the other teacher."
+/>
+
+### One live copy of each day
+
+The timetable lives in a Cloudflare Durable Object and is sent to every device over a WebSocket. If two people change the same day at once, the first change wins and the other person is told.
+
+### Open to read, locked to edit
+
+Everyone can view the timetable. Only people with the PIN can edit it, and editing pauses offline so nobody works on an old copy.
+
+## How it was built
+
+I built it with opencode, DeepSeek and free models. The scheduling rules have unit tests, so a change that makes the timetable unfair is caught before it goes live.

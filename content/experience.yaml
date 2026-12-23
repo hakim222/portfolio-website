@@ -1,0 +1,24 @@
+# Newest first. Dates are YYYY-MM; leave out `end` for a current job.
+# `timeSaved` (percent) draws the before and after bars. `summary` is optional.
+
+- company: Diverta Asia
+  role: { en: Front-end Engineer, ja: フロントエンドエンジニア }
+  start: 2024-12
+
+- company: Kuala Lumpur Creative Vision
+  role: { en: Software Engineer, ja: ソフトウェアエンジニア }
+  start: 2023-04
+  end: 2024-12
+  summary:
+    en: Built a membership system that cut operation time by 20%.
+    ja: 会員管理システムを開発し、作業時間を20%短縮しました。
+  timeSaved: 20
+
+- company: DXC Technology
+  role: { en: IT support, ja: ITサポート }
+  start: 2021-04
+  end: 2022-11
+  summary:
+    en: Automated a survey mail task and cut its time by 75%. Received the Japan Sub-Region Off-Shore Award in 2022.
+    ja: アンケートメールの自動化で作業時間を75%短縮し、2022年に日本地域のオフショア賞を受賞しました。
+  timeSaved: 75

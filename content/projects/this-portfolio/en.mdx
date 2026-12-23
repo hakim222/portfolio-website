@@ -1,0 +1,23 @@
+This site is plain static files, in English and Japanese. If I forget a translation, it doesn't go live.
+
+## Context
+
+My old portfolio ran on a CMS. For a few jobs and projects, that was more to look after than the content needed. I also wanted Japanese readers to get a full site, not a shorter copy.
+
+## Decisions
+
+### Content lives beside the code
+
+Every job, project and label is a text file in the repository. Short text keeps both languages next to each other, so it is hard to change one and forget the other. Dates are written once and formatted for each language.
+
+### Mistakes stop the build
+
+Each file is checked before any page is made. A missing translation, an impossible date or an unknown field gives an error that names the file and the line of data to fix.
+
+### One source for the brand
+
+Colours, type and spacing come from design tokens in a separate brand kit. The kit generates the CSS and tests the contrast, and this site only reads the result.
+
+### Japanese pages load Japanese type
+
+Japanese fonts are large. Only the Japanese pages ask for them, and the browser downloads just the slices it needs.

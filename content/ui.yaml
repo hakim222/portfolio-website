@@ -1,0 +1,117 @@
+# Words that belong to the interface. {braces} are filled in by the site.
+
+nav:
+  main: { en: Main, ja: メイン }
+  skip: { en: Skip to content, ja: 本文へ移動 }
+  home: { en: "Hakim 'Azizan, home", ja: "Hakim 'Azizan、ホーム" }
+  work: { en: Work, ja: 実績 }
+  experience: { en: Experience, ja: 経歴 }
+  about: { en: About, ja: プロフィール }
+  contact: { en: Contact, ja: 連絡先 }
+
+hero:
+  seeWork: { en: See my work, ja: 実績を見る }
+  contact: { en: Contact me, ja: 連絡する }
+
+work:
+  heading: { en: Work, ja: 実績 }
+  readMore: { en: "Read about {name}", ja: "{name}の詳細を見る" }
+  allWork: { en: See all work, ja: すべての実績を見る }
+  code: { en: "{name} code", ja: "{name}のコード" }
+  live: { en: "{name} test site", ja: "{name}のテストサイト" }
+  role: { en: Role, ja: 担当 }
+  dates: { en: Dates, ja: 期間 }
+  team: { en: Team, ja: 体制 }
+  tools: { en: Tools, ja: 使用技術 }
+  links: { en: Links, ja: リンク }
+
+experience:
+  heading: { en: Experience, ja: 経歴 }
+  education: { en: Education, ja: 学歴 }
+  skills: { en: Skills, ja: スキル }
+  timeBefore: { en: Time before, ja: 以前の時間 }
+  timeAfter: { en: "Time after, {percent}% less", ja: "改善後、{percent}%短縮" }
+
+about:
+  heading: { en: About me, ja: プロフィール }
+  keyboard:
+    {
+      en: Type on your own keyboard and this one answers.,
+      ja: お手元のキーボードを打つと、このキーも動きます。,
+    }
+
+contact:
+  heading: { en: Get in touch, ja: ご連絡ください }
+
+notFound:
+  heading: { en: This page doesn't exist, ja: ページが見つかりません }
+  link: { en: Go to the home page, ja: ホームへ戻る }
+
+details:
+  pull: { en: Pull the apostrophe out of the name, ja: 名前からアポストロフィを引き抜く }
+  region: { en: Missing details, ja: 失われた細部 }
+  missingOne: { en: 1 detail is missing., ja: 細部が1つ失われています。 }
+  missing: { en: "{count} details are missing.", ja: "細部が{count}つ失われています。" }
+  restore: { en: Put everything back, ja: すべて元に戻す }
+  names:
+    marks: { en: Small marks, ja: 小さな記号 }
+    type: { en: Typeface, ja: 書体 }
+    space: { en: Spacing, ja: 余白 }
+    contrast: { en: Contrast, ja: コントラスト }
+    measure: { en: Line length, ja: 行の長さ }
+    shape: { en: Alignment, ja: 位置揃え }
+
+timetableDemo:
+  teachers: { en: Teachers in school today, ja: 今日いる先生 }
+  table: { en: Sample timetable, ja: 時間割の見本 }
+  fill: { en: Fill the timetable, ja: 時間割を埋める }
+  empty: { en: Empty, ja: 空き }
+  hint:
+    {
+      en: A small working sample with made-up names. Press a name to send that teacher home.,
+      ja: 動く見本です。名前を押すとその先生が休みになります。名前はすべて仮のものです。,
+    }
+  shortStaffed:
+    {
+      en: "Gaps left: {count}. There aren't enough teachers today.",
+      ja: "空きが{count}コマあります。今日は先生が足りません。",
+    }
+  gaps: { en: "Gaps to fill: {count}.", ja: "空きが{count}コマあります。" }
+  merged:
+    {
+      en: "Filled. Blocks running for both slots because teachers are short: {count}.",
+      ja: "埋まりました。先生が少ないため、{count}か所は2コマ続きです。",
+    }
+  filled:
+    {
+      en: Filled. Everyone teaches once before recess and once after.,
+      ja: 埋まりました。全員が休み時間の前後に1回ずつ担当します。,
+    }
+
+contrastDemo:
+  sample: { en: Can you read this easily?, ja: この文は読みやすいですか。 }
+  text: { en: Text colour, ja: 文字の色 }
+  surface: { en: Background, ja: 背景 }
+  passes:
+    {
+      en: "{ratio} to 1. Passes WCAG AA for body text.",
+      ja: "{ratio}対1。本文のWCAG AA基準を満たしています。",
+    }
+  fails:
+    {
+      en: "{ratio} to 1. Fails WCAG AA for body text, which needs 4.5.",
+      ja: "{ratio}対1。本文のWCAG AA基準（4.5）を満たしていません。",
+    }
+  hint:
+    {
+      en: These are this site's real colours. Try to find the pairs it never uses.,
+      ja: このサイトで実際に使っている色です。使ってはいけない組み合わせを探してみてください。,
+    }
+  colors:
+    text-primary: { en: Main text, ja: 本文 }
+    text-secondary: { en: Quiet text, ja: 補足 }
+    accent-link: { en: Link, ja: リンク }
+    line-control: { en: Border, ja: 枠線 }
+    surface-ground: { en: Page, ja: ページ }
+    surface-overlay: { en: Panel, ja: パネル }
+    surface-field: { en: Contact band, ja: 連絡先の帯 }

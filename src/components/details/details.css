@@ -1,0 +1,185 @@
+/* ---- The name, drawn as artwork ---- */
+.name {
+  --u: min(0.212vw, 1px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(26 * var(--u)) calc(32 * var(--u));
+  fill: var(--color-text-primary);
+
+  @media (width >= 47.5rem) {
+    --u: min(0.0703vw, 1.05px);
+  }
+
+  & > span {
+    position: relative;
+    height: calc(104 * var(--u));
+  }
+  & > span:first-child {
+    width: calc(384 * var(--u));
+  }
+  & > span:last-child {
+    width: calc(422 * var(--u));
+  }
+  & svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+.name-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5.57%;
+  height: 34.6%;
+  color: var(--color-accent-mark);
+  cursor: grab;
+  touch-action: none;
+  animation: mark-drop var(--motion-mark) backwards;
+
+  /* The mark is small, so its touch target is larger than its shape. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 3.25rem);
+    height: max(100%, 3.25rem);
+    transform: translate(-50%, -50%);
+  }
+  &:active {
+    cursor: grabbing;
+  }
+  & svg {
+    fill: currentColor;
+    transition: scale var(--motion-state);
+  }
+  &:hover svg {
+    scale: 1.18;
+  }
+}
+
+@keyframes mark-drop {
+  from {
+    translate: 0 -90vh;
+  }
+}
+
+/* ---- The bar that puts details back. It sits outside the broken page. ---- */
+.repair-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  padding-block: var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-surface-overlay);
+  box-shadow: var(--elevation-overlay);
+  animation: bar-in var(--motion-reveal);
+}
+
+@keyframes bar-in {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+.is-repairing {
+  padding-bottom: 17rem;
+
+  @media (width >= 47.5rem) {
+    padding-bottom: 9rem;
+  }
+}
+
+/* ---- What the page looks like when nobody minds the details ---- */
+#rider > g:first-child {
+  transition: transform var(--motion-reveal);
+}
+.no-marks {
+  & .logo path:last-child,
+  & #rider > g:last-child {
+    opacity: 0;
+  }
+  & #rider > g:first-child {
+    transform: translate(-8px, -6px) rotate(-96deg);
+  }
+}
+
+.no-type,
+.no-type [lang],
+.no-type :lang(ja) {
+  --font-family: "Times New Roman", "MS PMincho", "Hiragino Mincho ProN", serif;
+  --font-tracking-heading: 0;
+  --font-tracking-body: 0;
+  font-family: var(--font-family);
+}
+
+.no-space,
+.no-space :lang(ja) {
+  --font-leading-body: 1.05;
+  --font-leading-heading: 0.95;
+}
+.no-space {
+  --space-1: 0rem;
+  --space-2: 0rem;
+  --space-3: 0.125rem;
+  --space-4: 0.125rem;
+  --space-5: 0.25rem;
+  --space-6: 0.25rem;
+  --space-7: 0.25rem;
+  --space-8: 0.25rem;
+  --space-9: 0.5rem;
+  line-height: var(--font-leading-body);
+
+  & td {
+    height: 1.6rem;
+  }
+  & table {
+    border-spacing: 0;
+  }
+}
+
+.no-contrast {
+  --color-text-primary: #51617f;
+  --color-text-secondary: #3c4a66;
+  --color-text-on-field: #5f82c0;
+  --color-text-on-field-quiet: #5478b8;
+  --color-accent-link: #465d88;
+  --color-accent-mark: #46618f;
+  --color-action-background: #2d4067;
+  --color-action-text: #4d608a;
+  --color-line-control: #2a3a5a;
+  --color-picture-glow: #41557d;
+  --color-picture-ember: #374a70;
+  --color-picture-snow: #4b6190;
+  --color-picture-snow-shade: #3a4e78;
+  --color-picture-dusk: #2c3f66;
+  color: var(--color-text-primary);
+}
+
+.no-measure {
+  & p {
+    max-width: none;
+  }
+  & [data-columns] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .gutter {
+    padding-inline: 2px;
+  }
+  & .content {
+    max-width: none;
+  }
+}
+
+.no-shape {
+  & :is(h2, h3, dl) {
+    text-align: center;
+  }
+  & p {
+    margin-left: auto;
+    text-align: right;
+  }
+  & :is(button, article, [data-slot="button"]) {
+    border-radius: 0;
+  }
+}

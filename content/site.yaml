@@ -1,0 +1,45 @@
+# Facts and copy used across the site.
+# Text with `en` and `ja` needs both. Quote anything that starts with an apostrophe.
+
+url: https://hakim-azizan.hazizan22.workers.dev
+name: Hakim 'Azizan
+email: hazizan22@gmail.com
+
+links:
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/hakim-azizan-65878b145/
+  - label: GitHub
+    url: https://github.com/hakim222
+
+seo:
+  title:
+    en: Hakim 'Azizan, full-stack engineer
+    ja: ハキム・アジザン｜フルスタックエンジニア
+  description:
+    en: Full-stack engineer who works in English and Japanese.
+    ja: 英語と日本語で働くフルスタックエンジニア、ハキム・アジザンのポートフォリオです。
+  shareImageAlt:
+    en: Hakim 'Azizan, full-stack engineer, above a snowboarder on a mountain at dusk
+    ja: 夕暮れの雪山を滑るスノーボーダーと、フルスタックエンジニア、ハキム・アジザンの名前
+
+hero:
+  introduction:
+    en: I'm a full-stack engineer who works in English and Japanese. I look after the details that get lost between languages, teams and systems.
+    ja: 英語と日本語で働く、フルスタックエンジニアです。言語やチーム、システムの間で抜け落ちやすい細部まで、丁寧につなぎます。
+  hint:
+    en: Pull the blue mark out of my name to see why details matter.
+    ja: 名前の中の青い記号を引き抜くと、細部の大切さがわかります。
+
+about:
+  paragraphs:
+    - en: "I started in IT support, where I learned to find the cause before suggesting a fix. Then I moved into building: .NET first, now front ends and the back ends behind them."
+      ja: ITサポートからキャリアを始め、解決策を出す前に原因を確かめることを学びました。その後は開発に移り、最初は.NET、今はフロントエンドからバックエンドまで担当しています。
+    - en: The mark in my name is a real letter, the Arabic ʿayn. Forms and databases often drop it, which is a good reason to notice small things.
+      ja: 名前の「'」は、アラビア語のアインという文字です。フォームやデータベースではよく消えてしまいます。だからこそ、小さな違いを見逃さないようにしています。
+    - en: Away from work I snowboard and customise keyboards.
+      ja: 仕事以外では、スノーボードとキーボードのカスタマイズを楽しんでいます。
+
+contact:
+  text:
+    en: Write to me in English, Japanese or Malay.
+    ja: 英語、日本語、マレー語でどうぞ。

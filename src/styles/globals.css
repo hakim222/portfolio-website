@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "../components/details/details.css";
+
+/*
+ * Tailwind names for the brand tokens. `reference` keeps Tailwind from
+ * redefining the variables, so tokens.css stays the only source of values.
+ */
+@theme reference inline {
+  --breakpoint-*: initial;
+  --breakpoint-md: 47.5rem;
+  --breakpoint-lg: 62.5rem;
+
+  --color-surface-ground: var(--color-surface-ground);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-surface-overlay: var(--color-surface-overlay);
+  --color-surface-field: var(--color-surface-field);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-on-field: var(--color-text-on-field);
+  --color-text-on-field-quiet: var(--color-text-on-field-quiet);
+  --color-accent-mark: var(--color-accent-mark);
+  --color-accent-link: var(--color-accent-link);
+  --color-action-background: var(--color-action-background);
+  --color-action-background-hover: var(--color-action-background-hover);
+  --color-action-text: var(--color-action-text);
+  --color-line-quiet: var(--color-line-quiet);
+  --color-line-control: var(--color-line-control);
+  --color-feedback-success: var(--color-feedback-success);
+  --color-feedback-error: var(--color-feedback-error);
+  --color-picture-glow: var(--color-picture-glow);
+  --color-picture-dusk: var(--color-picture-dusk);
+
+  --text-h1: var(--font-size-h1);
+  --text-h2: var(--font-size-h2);
+  --text-h3: var(--font-size-h3);
+  --text-lead: var(--font-size-lead);
+  --text-body: var(--font-size-body);
+  --text-small: var(--font-size-small);
+
+  --radius-control: var(--radius-control);
+  --radius-media: var(--radius-media);
+}
+
+@layer base {
+  html {
+    background: var(--color-surface-ground);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: clip;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-body);
+  }
+
+  body,
+  [lang] {
+    font-family: var(--font-family);
+    line-height: var(--font-leading-body);
+    letter-spacing: var(--font-tracking-body);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-leading-heading);
+    letter-spacing: var(--font-tracking-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :is(h1, h2, h3):lang(ja) {
+    word-break: auto-phrase;
+    line-break: strict;
+  }
+
+  a,
+  button {
+    text-underline-offset: 6px;
+  }
+
+  button:enabled {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* The side gutter, shared by every full-width band. */
+@utility gutter {
+  padding-inline: max(5vw, 16px);
+}
+
+/* Content width inside a band. */
+@utility content {
+  max-width: var(--size-content);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must always win */
+    animation: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must always win */
+    transition: none !important;
+  }
+}

@@ -32,7 +32,7 @@ A missing text, an impossible date or an unknown field stops the build and names
 
 1. Copy a folder in `content/articles/`. The folder name becomes the address: `/articles/<name>`.
 2. Edit `article.yaml` for the title, summary, date and picture. The newest date comes first, and `status: draft` hides it from the live site.
-3. Write the text in `article.mdx`. Images work the same way as in a case study, and `<Arabic>...</Arabic>` shows Arabic text on its own large line. Code blocks marked `js` or `sql` are coloured; add other languages in `src/components/mdx/mdx-body.tsx`. `content/articles/ai-slop` shows the other blocks you can use: `<MarkedFigure>`, `<BarChart>`, `<Compare>`, `<Stages>`, `<Points>`, `<Ratio>`, `<Checklist>`, `<Highlight>` and `<Platforms>`.
+3. Write the text in `article.mdx`. Images work the same way as in a case study, and `<Arabic>...</Arabic>` shows Arabic text on its own large line. Code blocks marked `js` or `sql` are coloured; add other languages in `src/components/mdx/mdx-body.tsx`. `content/articles/ai-slop` shows the other blocks you can use: `<MarkedFigure>`, `<BarChart>`, `<Compare>`, `<Stages>`, `<Points>`, `<Ratio>`, `<Highlight>` and `<Platforms>`.
 
 Photos are published as they are, so remove location data before adding one.
 

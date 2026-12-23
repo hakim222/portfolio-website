@@ -9,7 +9,6 @@ import { ExternalLink } from "@/components/ui/external-link";
 import { getContent, readMdx } from "@/lib/content";
 import { BarChart } from "./bar-chart";
 import { Highlight, Platforms, Points, Ratio, Stages } from "./blocks";
-import { Checklist } from "./checklist";
 import { Compare, Version } from "./compare";
 import { Figure, type FigureProps } from "./figure";
 import { MarkedFigure, type MarkedFigureProps } from "./marked-figure";
@@ -105,7 +104,6 @@ export async function MdxBody({ folder, file }: { folder: string; file: string }
             Figure: (props: FigureProps) => <Figure folder={folder} {...props} />,
             MarkedFigure: (props: MarkedFigureProps) => <MarkedFigure folder={folder} {...props} />,
             BarChart,
-            Checklist,
             Compare,
             Highlight,
             NameCheck,
